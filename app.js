@@ -158,3 +158,49 @@ document.querySelectorAll('[data-slider]').forEach(function(w){
   window.addEventListener('resize',upd);
   upd();
 });
+
+// D6 Home hero slider: arrows, dots, swipe (native scroll) and gentle
+// auto-advance that pauses on interaction. Content is visible without JS.
+(function(){
+  var track=document.querySelector('[data-hero-track]');
+  if(!track)return;
+  var slides=track.children.length;
+  var dots=[].slice.call(document.querySelectorAll('[data-hero-dot]'));
+  var idx=0,timer=null;
+  function go(i){
+    idx=(i+slides)%slides;
+    track.scrollTo({left:track.clientWidth*idx,behavior:'smooth'});
+    dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});
+  }
+  function restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1);},6000);}
+  var prev=document.querySelector('[data-hero-prev]');
+  var next=document.querySelector('[data-hero-next]');
+  if(prev)prev.addEventListener('click',function(){go(idx-1);restart();});
+  if(next)next.addEventListener('click',function(){go(idx+1);restart();});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);restart();});});
+  var ticking=false;
+  track.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+      if(i!==idx){idx=Math.min(slides-1,Math.max(0,i));
+        dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});}
+      ticking=false;
+    });
+  },{passive:true});
+  track.addEventListener('pointerdown',restart);
+  restart();
+})();
+
+// Sample newsletter: honest local confirmation, no data leaves the page.
+(function(){
+  var form=document.querySelector('[data-newsletter-form]');
+  if(!form)return;
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var note=document.querySelector('[data-newsletter-note]');
+    if(note)note.textContent='Sample form only. Connect an email service to collect subscriptions.';
+    form.reset();
+  });
+})();
+
