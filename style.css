@@ -269,7 +269,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-hero{position:relative;background:var(--skysoft)}
 .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hero-track::-webkit-scrollbar{display:none}
-.hero-slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:560px}
+.hero-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:560px}
 .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px max(24px,calc((100vw - 1240px)/2)) 88px max(24px,calc((100vw - 1240px)/2));padding-right:48px}
 .hero-small{font:700 22px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
 .hero-copy h2{font:700 clamp(42px,5vw,72px)/1.04 var(--head);text-transform:uppercase;margin:0 0 30px;max-width:10ch}
@@ -319,6 +319,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-polo-photo img{width:100%;display:block}
 .ref-reviews{padding:24px 0 76px}
 .ref-reviews-grid{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start}
+.ref-reviews-grid>*{min-width:0}
 .ref-reviews-head h2{font:700 clamp(38px,4.4vw,62px)/1.05 var(--head);margin:0 0 18px}
 .ref-reviews-head p{margin:0;color:var(--mut)}
 .review-stars{color:var(--blue);letter-spacing:3px;font-size:20px}
