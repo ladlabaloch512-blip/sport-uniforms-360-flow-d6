@@ -358,8 +358,8 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-polo-photo{order:-1}
 .blog-grid{grid-template-columns:1fr}
 .blog-card{display:flex;flex-direction:column}
-.blog-meta{order:-1;padding:0 0 20px}
-.blog-img{order:1}
+.blog-meta{order:1;padding:20px 4px 0}
+.blog-img{order:0}
 .ref-need-in{flex-direction:column;text-align:center;justify-content:center}
 .home-foot-grid{grid-template-columns:1fr}
 }
@@ -562,7 +562,8 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 @media (max-width:640px){
 .hero-arrow{display:none}
 .hero-copy{padding-bottom:84px}
-.hero-controls{left:12px;right:12px}
+.hero-controls{left:2px;right:2px;padding:4px 2px}
+.hero-dot{flex:0 0 44px;width:44px;max-width:44px}
 }
 /* I5 trust strip under the hero */
 .trust-strip{background:var(--skysoft);border-bottom:1px solid var(--line)}
@@ -596,7 +597,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-feat-thumbs img{width:100%;aspect-ratio:1.14;object-fit:cover;display:block}
 .ref-feat-txt p{font-size:17px}
 /* M14 polo promo aligned image */
-.ref-polo-photo img{width:100%;display:block;aspect-ratio:2.07;object-fit:cover;object-position:top}
+.ref-polo-photo img{width:100%;display:block;aspect-ratio:2.12;object-fit:cover;object-position:top}
 /* I8/M13 reviews black band, two-line heading, blue stars, summary */
 .ref-reviews{background:var(--black);padding:70px 0 76px}
 .ref-reviews-head h2{color:#fff;font-size:clamp(32px,3vw,44px);max-width:12ch}
@@ -607,8 +608,9 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 /* M6 blog picture first on phone + I14 read link */
 .blog-read{display:inline-block;margin-top:14px;font:700 14.5px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:3px}
 @media (max-width:900px){
-.blog-meta{order:0;padding:20px 4px 0}
+.blog-card{display:flex;flex-direction:column}
 .blog-img{order:0}
+.blog-meta{order:1;padding:20px 4px 0}
 }
 /* I9 type one step up */
 .ref-sec-head p{font-size:18px;color:#33424f}
