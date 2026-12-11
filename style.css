@@ -509,3 +509,108 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .store-grid.list-view .ref-img{aspect-ratio:16/10;min-height:0}
 }
 
+/* ---- v11 Home UI/UX round (M1-M18, I1-I15, O1-O3) ----
+   Composition: pale-blue ground on every second collection (I1),
+   Tracksuit the one dark collection (O3), Reviews the black band
+   (I8). No two dark sections sit next to each other. */
+/* M17 wordmark + I4 compact sticky header + M7 quote in phone header */
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand-word{font:700 17px var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.05;max-width:118px}
+.brand-word strong{color:var(--blue)}
+.home-header .hwrap{transition:min-height .25s ease}
+.home-header.compact .hwrap{min-height:56px}
+.home-header.compact .brand img{height:42px}
+.brand img{transition:height .25s ease}
+@media (max-width:1020px){
+.hphone{display:inline-flex;margin-left:auto;padding:10px 14px;min-height:44px;font-size:14px}
+.burger{margin-left:10px}
+}
+@media (max-width:640px){
+.brand img{height:46px}
+.brand-word{font-size:13.5px;max-width:86px}
+.hwrap{gap:8px;padding:0 14px}
+.hphone{padding:9px 10px;font-size:13px}
+.burger{width:44px;height:44px;margin-left:6px}
+.home-header.compact .brand img{height:38px}
+}
+/* M16 utility + footer links at least 44px on desktop too */
+.topbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.fnav a{display:inline-flex;align-items:center;min-height:44px}
+.fnav-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+.foot-logo{width:132px;height:auto;background:transparent!important}
+.home-foot-grid{grid-template-columns:1.15fr .6fr 1.25fr .9fr}
+@media (max-width:1020px){.home-foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.home-foot-grid{grid-template-columns:1fr}.footer{padding-bottom:84px}}
+/* I11 floating WhatsApp, phone only */
+.float-wa{display:none}
+@media (max-width:760px){
+.float-wa{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:#128c4b;color:#fff;z-index:55;box-shadow:0 6px 18px rgba(10,20,30,.35)}
+.float-wa svg{width:28px;height:28px}
+}
+/* I7 hero subline + quiet Size Guide link */
+.hero-sub{font-size:18px;line-height:1.55;color:#33424f;max-width:38ch;margin:0 0 26px}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-size{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:2px solid var(--blue);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+/* M8 compact hero controls: one row on tablet, dots-only row on phone */
+@media (max-width:900px){
+.hero-copy{padding:30px 24px 92px}
+.hero-controls{left:16px;right:16px;bottom:14px;padding:4px 8px;flex-wrap:nowrap;justify-content:center}
+.hero-dots{order:0;flex:1;justify-content:center;gap:0}
+.hero-dot{flex:1 1 0;width:auto;max-width:44px}
+.hero-dot::after{left:8px;right:8px}
+}
+@media (max-width:640px){
+.hero-arrow{display:none}
+.hero-copy{padding-bottom:84px}
+.hero-controls{left:12px;right:12px}
+}
+/* I5 trust strip under the hero */
+.trust-strip{background:var(--skysoft);border-bottom:1px solid var(--line)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:16px;padding-bottom:16px}
+.trust-in p{margin:0;font:700 15.5px var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:9px;justify-content:center;text-align:center}
+.trust-in p::before{content:"";flex:0 0 auto;width:9px;height:9px;background:var(--blue)}
+@media (max-width:760px){.trust-in{grid-template-columns:1fr 1fr}.trust-in p{justify-content:flex-start;text-align:left;font-size:14px}}
+/* I1/O3 section grounds + I2 heading rule */
+.ground-pale{background:#eef4fb}
+.ground-dark{background:var(--black)}
+.ground-dark .ref-col-title h2{color:#fff}
+.ref-col-title h2::before{content:"";display:block;width:56px;height:4px;background:var(--blue);margin:0 auto 16px}
+.ref-collection{padding-bottom:44px}
+/* I3 picture-only card finish: design chip + view chip, O2 zoom kept */
+.design-chip{position:absolute;right:0;bottom:10px;background:var(--ink);color:#fff;font:700 11px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
+.view-chip{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);font:700 12px var(--head);letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;opacity:0;transition:opacity .2s ease}
+.ref-card:hover .view-chip,.ref-card:focus-visible .view-chip{opacity:1}
+@media (hover:none){.view-chip{opacity:1}}
+.ref-card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* M3 Why Choose checklist */
+.why-checks{list-style:none;margin:0 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.why-checks li{position:relative;padding-left:32px;font-size:17.5px;font-weight:600;line-height:1.4}
+.why-checks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;background:var(--blue);clip-path:polygon(14% 44%,0 62%,42% 100%,100% 16%,84% 2%,40% 68%)}
+@media (max-width:640px){.why-checks{grid-template-columns:1fr}}
+.ref-why-photo img{aspect-ratio:auto;height:100%;max-height:560px}
+/* M15 grip socks gallery */
+.ref-feat-gallery{min-width:0}
+.ref-feat-main{position:relative;background:var(--skysoft)}
+.ref-feat-main img{width:100%;display:block;aspect-ratio:1.18;object-fit:cover}
+.ref-feat-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.ref-feat-thumbs img{width:100%;aspect-ratio:1.14;object-fit:cover;display:block}
+.ref-feat-txt p{font-size:17px}
+/* M14 polo promo aligned image */
+.ref-polo-photo img{width:100%;display:block;aspect-ratio:2.07;object-fit:cover;object-position:top}
+/* I8/M13 reviews black band, two-line heading, blue stars, summary */
+.ref-reviews{background:var(--black);padding:70px 0 76px}
+.ref-reviews-head h2{color:#fff;font-size:clamp(34px,3.6vw,50px);max-width:9ch}
+.ref-reviews-head .review-stars{color:#4da3e8}
+.ref-reviews-head .reviews-summary{color:#c9d4de;font-size:17px;line-height:1.6;max-width:30ch}
+.ref-reviews .review-card{background:#fff}
+/* M6 blog picture first on phone + I14 read link */
+.blog-read{display:inline-block;margin-top:14px;font:700 14.5px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:3px}
+@media (max-width:900px){
+.blog-meta{order:0;padding:20px 4px 0}
+.blog-img{order:0}
+}
+/* I9 type one step up */
+.ref-sec-head p{font-size:18px;color:#33424f}
+.ref-why-txt p,.ref-polo-txt p{font-size:17.5px}
+.samples-note{font-size:15px}
+

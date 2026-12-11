@@ -167,7 +167,33 @@ if('IntersectionObserver' in window){
     });
   },{passive:true});
   track.addEventListener('pointerdown',restart);
+  var hero=track.closest('.ref-hero');
+  if(hero){
+    hero.addEventListener('mouseenter',function(){clearInterval(timer);});
+    hero.addEventListener('mouseleave',restart);
+    hero.addEventListener('focusin',function(){clearInterval(timer);});
+    hero.addEventListener('focusout',restart);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){clearInterval(timer);}else{restart();}
+  });
   restart();
+})();
+
+// I4 sticky compact header: slim down once the page scrolls. The drawer
+// is absolutely positioned under the header, so it follows the slim bar.
+(function(){
+  var header=document.querySelector('.home-header');
+  if(!header)return;
+  var ticking=false;
+  function upd(){
+    header.classList.toggle('compact',window.scrollY>140);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(upd);}
+  },{passive:true});
+  upd();
 })();
 
 // Sample newsletter: honest local confirmation, no data leaves the page.
@@ -177,7 +203,7 @@ if('IntersectionObserver' in window){
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var note=document.querySelector('[data-newsletter-note]');
-    if(note)note.textContent='Sample form only. Connect an email service to collect subscriptions.';
+    if(note)note.textContent='Thanks for your interest. Subscriptions open when the store launches.';
     form.reset();
   });
 })();
