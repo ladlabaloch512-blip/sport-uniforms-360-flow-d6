@@ -591,7 +591,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 /* M15 grip socks gallery */
 .ref-feat-gallery{min-width:0}
 .ref-feat-main{position:relative;background:var(--skysoft)}
-.ref-feat-main img{width:100%;display:block;aspect-ratio:1.18;object-fit:cover}
+.ref-feat-main img{width:100%;display:block;height:520px;object-fit:contain}
 .ref-feat-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .ref-feat-thumbs img{width:100%;aspect-ratio:1.14;object-fit:cover;display:block}
 .ref-feat-txt p{font-size:17px}
