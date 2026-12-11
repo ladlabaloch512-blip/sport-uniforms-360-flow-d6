@@ -204,3 +204,101 @@ document.querySelectorAll('[data-slider]').forEach(function(w){
   });
 })();
 
+/* D6 store: collection search/sort/view, product gallery/options/tabs.
+   Everything degrades without JS: cards and panels stay visible. */
+(function(){
+  var grid=document.querySelector('[data-store-grid]');
+  if(grid){
+    var cards=[].slice.call(grid.children);
+    var empty=document.querySelector('[data-store-empty]');
+    var showing=document.querySelector('[data-showing]');
+    function refresh(){
+      var vis=cards.filter(function(c){return !c.hidden;}).length;
+      if(empty)empty.hidden=vis>0;
+      if(showing)showing.textContent='Showing '+vis+' of '+cards.length+' sample products';
+    }
+    var form=document.querySelector('[data-store-search]');
+    var input=document.querySelector('[data-search-input]');
+    if(form&&input){
+      form.addEventListener('submit',function(ev){ev.preventDefault();});
+      input.addEventListener('input',function(){
+        var q=input.value.trim().toLowerCase();
+        cards.forEach(function(c){
+          c.hidden=q!==''&&(c.getAttribute('data-title')||'').indexOf(q)===-1;
+        });
+        refresh();
+      });
+    }
+    var sort=document.querySelector('[data-store-sort]');
+    if(sort)sort.addEventListener('change',function(){
+      var sorted=cards.slice();
+      if(sort.value==='az')sorted.sort(function(a,b){return a.dataset.title.localeCompare(b.dataset.title);});
+      if(sort.value==='za')sorted.sort(function(a,b){return b.dataset.title.localeCompare(a.dataset.title);});
+      sorted.forEach(function(c){grid.appendChild(c);});
+    });
+    document.querySelectorAll('[data-view]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('act',b===btn);});
+        grid.classList.toggle('list-view',btn.getAttribute('data-view')==='list');
+      });
+    });
+    refresh();
+  }
+  var main=document.querySelector('[data-gallery-main]');
+  if(main){
+    document.querySelectorAll('[data-thumb]').forEach(function(t){
+      t.addEventListener('click',function(){
+        main.src=t.getAttribute('data-thumb');
+        document.querySelectorAll('[data-thumb]').forEach(function(x){x.classList.toggle('act',x===t);});
+      });
+    });
+  }
+  var product=document.querySelector('[data-product]');
+  if(product){
+    var order=document.querySelector('[data-order-btn]');
+    var qtyInput=document.querySelector('[data-qty-input]');
+    function chosen(sel,attr){
+      var el=product.querySelector(sel+' .act');
+      return el?el.getAttribute(attr):'';
+    }
+    function upd(){
+      var qty=Math.max(1,parseInt(qtyInput.value,10)||1);
+      qtyInput.value=qty;
+      var text='Hello Sport Uniforms 360, I want to order this sample design: '
+        +product.getAttribute('data-title')+' ('+product.getAttribute('data-category')
+        +'). Size: '+chosen('[data-size-row]','data-size')
+        +', Colour: '+chosen('[data-colour-row]','data-colour')
+        +', Quantity: '+qty+'. Please confirm the price.';
+      order.href='https://wa.me/14067438678?text='+encodeURIComponent(text);
+    }
+    product.querySelectorAll('[data-size-row] .opt-btn, [data-colour-row] .swatch').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var row=btn.parentElement;
+        row.querySelectorAll('button').forEach(function(b){
+          b.classList.toggle('act',b===btn);
+          b.setAttribute('aria-pressed',b===btn?'true':'false');
+        });
+        upd();
+      });
+    });
+    var minus=document.querySelector('[data-qty-minus]');
+    var plus=document.querySelector('[data-qty-plus]');
+    if(minus)minus.addEventListener('click',function(){qtyInput.value=Math.max(1,(parseInt(qtyInput.value,10)||1)-1);upd();});
+    if(plus)plus.addEventListener('click',function(){qtyInput.value=(parseInt(qtyInput.value,10)||1)+1;upd();});
+    if(qtyInput)qtyInput.addEventListener('change',upd);
+    upd();
+  }
+  document.querySelectorAll('[data-tab]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('[data-tab]').forEach(function(b){
+        b.classList.toggle('act',b===btn);
+        b.setAttribute('aria-selected',b===btn?'true':'false');
+      });
+      document.querySelectorAll('[data-panel]').forEach(function(p){
+        p.hidden=p.getAttribute('data-panel')!==btn.getAttribute('data-tab');
+      });
+    });
+  });
+})();
+
+
