@@ -274,7 +274,6 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-img{position:relative;display:block;aspect-ratio:1;background:var(--skysoft);overflow:hidden}
 .ref-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ref-card:hover .ref-img img{transform:scale(1.035)}
-.ref-badge{position:absolute;left:0;top:10px;background:var(--blue);color:#fff;font:700 11px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
 .ref-body{display:block;background:var(--soft);padding:16px;min-height:104px}
 .ref-name{display:block;font-weight:700;font-size:17px;line-height:1.35}
 .ref-price{display:block;margin-top:10px;color:var(--blue);font-weight:700}
@@ -434,7 +433,6 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .recent-row{position:relative;display:block;text-decoration:none;min-height:44px;overflow:hidden;background:var(--skysoft)}
 .recent-row img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.recent-row .ref-badge{top:6px;font-size:9px;padding:3px 5px}
 .uniforms-sports{margin-top:36px}
 .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
 .gallery-main{position:relative;background:var(--skysoft)}
@@ -577,12 +575,9 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ground-dark .ref-col-title h2{color:#fff}
 .ref-col-title h2::before{content:"";display:block;width:56px;height:4px;background:var(--blue);margin:0 auto 16px}
 .ref-collection{padding-bottom:44px}
-/* I3 picture-only card finish: design chip + view chip, O2 zoom kept */
-.design-chip{position:absolute;right:0;bottom:5px;min-width:42%;text-align:center;background:var(--ink);color:#fff;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
-.view-chip{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);font:700 12px var(--head);letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;opacity:0;transition:opacity .2s ease}
-.ref-card:hover .view-chip,.ref-card:focus-visible .view-chip{opacity:1}
-@media (hover:none){.view-chip{opacity:1}}
-.ref-card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* I3 picture-only cards, O2 zoom kept. v13: all card labels removed
+   on Snow's phone-check order, so the chip rules are gone. */
+.ref-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* M3 Why Choose checklist */
 .why-checks{list-style:none;margin:0 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
 .why-checks li{position:relative;padding-left:32px;font-size:17.5px;font-weight:600;line-height:1.4}
@@ -617,3 +612,139 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-why-txt p,.ref-polo-txt p{font-size:17.5px}
 .samples-note{font-size:15px}
 
+/* ---- v13 Snow phone check: soft corners, designed shapes ----
+   One radius system site-wide: cards 20px, panels 24px, inputs 14px,
+   buttons fully soft pills. Gentle shadows, breathing room in grids.
+   Nothing sharp-cornered and boxy remains as a design element. */
+:root{--r-card:20px;--r-panel:24px;--r-in:14px;--sh-card:0 10px 28px rgba(10,35,60,.13);--sh-soft:0 6px 20px rgba(10,35,60,.10)}
+::-webkit-scrollbar-thumb{border-radius:99px}
+/* header row: soft nav pills, pill quote, designed hamburger */
+.header{border-bottom:0;box-shadow:0 2px 18px rgba(10,35,60,.10)}
+.dnav a{border-bottom:0;border-radius:999px;padding:10px 9px}
+.dnav a:hover{background:var(--skysoft)}
+.dnav a.act{background:var(--skysoft);color:var(--blue)}
+.hphone{border-radius:999px;padding:12px 19px;box-shadow:var(--sh-soft)}
+.burger{width:52px;height:52px;border-radius:16px;gap:5px;box-shadow:var(--sh-soft);flex:0 0 auto}
+.burger span{width:23px;height:3px;border-radius:99px}
+body.menu-open .burger{background:var(--blue)}
+.drawer{border-radius:0 0 26px 26px;box-shadow:0 24px 44px rgba(10,35,60,.20)}
+.drawer.open{border-bottom-width:0;padding:10px 16px 18px}
+.drawer a{border-bottom:0;border-radius:14px;padding:13px 14px}
+.drawer a:hover,.drawer a.act{background:var(--skysoft)}
+.drawer-wa{border-radius:999px;padding:15px 14px!important;box-shadow:var(--sh-soft)}
+@media (max-width:640px){
+.burger{width:50px;height:50px;border-radius:15px}
+.hphone{padding:10px 16px}
+}
+/* one button language: soft pills with presence */
+.btn-solid,.hero-btn,.bigwa,.submit,.sr-wa,.btn-dark,.order-btn{border-radius:999px;box-shadow:var(--sh-soft)}
+.btn-solid{padding:15px 32px}
+.hero-btn{padding:0 38px;min-height:56px}
+.btn-outline{border-radius:999px;padding:0 28px}
+.home-viewall{min-height:56px;padding:15px 40px}
+.arrow{border-radius:50%;box-shadow:var(--sh-soft)}
+.hero-size{border-bottom:0;background:#fff;border-radius:999px;padding:0 20px;min-height:48px;box-shadow:var(--sh-soft)}
+.textlink{border-bottom:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+/* hero frame + controls */
+.ref-hero{border-radius:0 0 30px 30px;overflow:hidden}
+.hero-controls{border-radius:999px;padding:5px 12px;box-shadow:var(--sh-card)}
+.hero-dot::after{border-radius:99px}
+@media (max-width:640px){
+.ref-hero{border-radius:0 0 24px 24px}
+.hero-controls{left:10px;right:10px;padding:4px 4px}
+}
+/* trust strip pills */
+.trust-strip{border-bottom:0}
+.trust-in p{background:#fff;border-radius:999px;padding:11px 14px;box-shadow:var(--sh-soft)}
+.trust-in p::before{border-radius:50%}
+/* product + category cards: designed objects, picture clipped soft */
+.home-grid{gap:18px}
+.store-grid{gap:18px}
+.ref-card{border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card);background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.ref-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,35,60,.18)}
+.ref-img{border-radius:var(--r-card)}
+.ref-body{border-radius:0 0 var(--r-card) var(--r-card)}
+.recent-grid{gap:10px}
+.recent-row{border-radius:14px;box-shadow:var(--sh-soft)}
+@media (max-width:640px){
+.home-grid{gap:14px}
+.store-grid{gap:14px}
+.ref-card{border-radius:18px}
+.ref-img{border-radius:18px}
+}
+/* section panels + photos */
+.ref-why-photo img{border-radius:var(--r-panel);box-shadow:var(--sh-card)}
+.why-checks li{background:var(--soft);border-radius:16px;padding:13px 16px 13px 46px}
+.why-checks li::before{left:15px;top:14px}
+.ref-feat-main{border-radius:var(--r-panel);overflow:hidden;box-shadow:var(--sh-card)}
+.ref-feat-thumbs{gap:12px}
+.ref-feat-thumbs img{border-radius:16px;box-shadow:var(--sh-soft)}
+.ref-polo-photo img{border-radius:var(--r-panel);box-shadow:var(--sh-card)}
+.review-card{border-radius:var(--r-card);box-shadow:var(--sh-soft)}
+.review-sample{border-radius:999px;padding:6px 12px}
+.ref-col-title h2::before{border-radius:99px}
+/* newsletter */
+.newsletter-form{gap:12px}
+.newsletter-form input{border:1px solid var(--line);border-radius:999px;padding:0 24px;box-shadow:var(--sh-soft)}
+.newsletter-form button{border-radius:999px;padding:0 34px;box-shadow:var(--sh-soft)}
+@media (max-width:640px){.newsletter-form input{border-right:1px solid var(--line)}}
+/* blog cards */
+.blog-grid{gap:26px}
+.blog-card{border-radius:var(--r-card);overflow:hidden;background:#fff;box-shadow:var(--sh-card)}
+.blog-img{border-radius:var(--r-card) var(--r-card) 0 0}
+.blog-meta{padding:22px 22px 24px}
+.blog-date{border-radius:16px}
+.blog-read{border-bottom:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+/* footer boxed elements */
+.foot-logo{border-radius:16px}
+.fnav a{border-radius:10px;padding-left:8px;padding-right:8px}
+.fnav a:hover{background:rgba(255,255,255,.08)}
+/* store chrome */
+.store-toolbar{border:0;border-radius:18px;background:var(--soft);padding:12px 16px}
+.view-btn{border:0;border-radius:14px;box-shadow:var(--sh-soft)}
+.sort-label select{border:1px solid var(--line);border-radius:14px}
+.side-search{gap:10px}
+.side-search input{border:1px solid var(--line);border-radius:999px;padding:0 20px}
+.side-search button{flex-basis:52px;border-radius:50%;box-shadow:var(--sh-soft)}
+.side-links a{border-radius:12px;padding-left:12px;padding-right:12px}
+.side-links a:hover,.side-links a.act{background:var(--skysoft)}
+.tag-chip{border:0;background:var(--soft);border-radius:999px;padding:10px 16px}
+.tag-chip:hover{background:var(--skysoft)}
+.store-pager{border:0;border-radius:18px;background:var(--soft)}
+.crumbs a{border-radius:999px;padding:0 12px}
+.crumbs a:hover{background:#fff}
+.gallery-main{border-radius:var(--r-panel);overflow:hidden;box-shadow:var(--sh-card)}
+.thumb{border-radius:16px;overflow:hidden;box-shadow:var(--sh-soft)}
+.thumb.act{outline:3px solid var(--blue);outline-offset:2px;border-color:transparent}
+.opt-btn{border-radius:14px;min-width:56px}
+.swatch{border-radius:14px}
+.swatch span{border-radius:9px}
+.qty{border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.qty input{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tab-bar{gap:10px}
+.tab-btn{border-radius:16px}
+.tab-panel{border-radius:var(--r-panel);margin-top:14px}
+.desc-gallery img{border-radius:16px;box-shadow:var(--sh-soft)}
+/* inner pages */
+.pagehead{border-radius:0 0 30px 30px}
+.title-band{border-radius:0 0 30px 30px}
+.catcard,.guide{border:0;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card)}
+.pimg,.gimg{border-radius:var(--r-card) var(--r-card) 0 0}
+.stepcard{border:0;border-top:0;border-radius:18px;box-shadow:var(--sh-soft)}
+.step{border-left:0;border-radius:18px}
+.quoteform{border:0;border-radius:var(--r-panel);box-shadow:var(--sh-card)}
+.quoteform input,.quoteform select,.quoteform textarea{border:1px solid var(--line);border-radius:var(--r-in);padding:13px 16px}
+.faq details{border:0;border-radius:16px;box-shadow:var(--sh-soft);overflow:hidden}
+.tablewrap{border:0;border-radius:18px;box-shadow:var(--sh-soft)}
+.sr-img img,.sf-photo img,.about-grid img,.cust-photo img,.feat-photo img{border-radius:var(--r-panel);box-shadow:var(--sh-card)}
+.sf-pair figure img{border-radius:16px;box-shadow:var(--sh-soft)}
+.cust-list li::before{border-radius:50%}
+.sportrow{border-bottom:0;background:var(--soft);border-radius:var(--r-panel);padding:22px;margin-bottom:18px}
+.sportrow:first-child{padding-top:22px}
+.why{border-radius:30px;margin-left:16px;margin-right:16px}
+.featured{border-radius:30px;margin-left:16px;margin-right:16px;overflow:hidden}
+@media (max-width:640px){
+.pagehead,.title-band{border-radius:0 0 24px 24px}
+.sportrow{padding:16px}
+.why,.featured{margin-left:10px;margin-right:10px;border-radius:24px}
+}

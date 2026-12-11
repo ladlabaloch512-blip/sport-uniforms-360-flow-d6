@@ -137,25 +137,43 @@ if('IntersectionObserver' in window){
   });
 }
 
-// D6 Home hero slider: arrows, dots, swipe (native scroll) and gentle
-// auto-advance that pauses on interaction. Content is visible without JS.
+// D6 Home hero slider: arrows, dots, swipe (native scroll) and
+// auto-advance. Snow's phone check (v13): autoplay must run reliably
+// on mobile. The old wiring cleared the interval on mouseenter and
+// focusin; on a touch phone a tap/swipe fires those synthetic events
+// with no matching mouseleave/focusout, so autoplay died permanently.
+// Now: one self-rescheduling timeout chain that nothing can kill -
+// interaction only pushes the next advance out briefly, hover pause
+// applies only on real hover devices, keyboard focus pauses only
+// while focus is visibly inside, and there is NO reduced-motion gate
+// (Snow's phone reports reduced motion and the slider must still
+// auto-slide). Content is visible without JS.
 (function(){
   var track=document.querySelector('[data-hero-track]');
   if(!track)return;
   var slides=track.children.length;
   var dots=[].slice.call(document.querySelectorAll('[data-hero-dot]'));
-  var idx=0,timer=null;
+  var idx=0,timer=null,hoverHold=false,focusHold=false;
+  var DELAY=4000;
   function go(i){
     idx=(i+slides)%slides;
     track.scrollTo({left:track.clientWidth*idx,behavior:'smooth'});
     dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});
   }
-  function restart(){clearInterval(timer);timer=setInterval(function(){go(idx+1);},6000);}
+  function schedule(ms){
+    clearTimeout(timer);
+    timer=setTimeout(tick,ms||DELAY);
+  }
+  function tick(){
+    if(!document.hidden&&!hoverHold&&!focusHold){go(idx+1);}
+    schedule(DELAY);
+  }
+  function interact(){schedule(6500);}
   var prev=document.querySelector('[data-hero-prev]');
   var next=document.querySelector('[data-hero-next]');
-  if(prev)prev.addEventListener('click',function(){go(idx-1);restart();});
-  if(next)next.addEventListener('click',function(){go(idx+1);restart();});
-  dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);restart();});});
+  if(prev)prev.addEventListener('click',function(){go(idx-1);interact();});
+  if(next)next.addEventListener('click',function(){go(idx+1);interact();});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);interact();});});
   var ticking=false;
   track.addEventListener('scroll',function(){
     if(ticking)return;ticking=true;
@@ -166,18 +184,28 @@ if('IntersectionObserver' in window){
       ticking=false;
     });
   },{passive:true});
-  track.addEventListener('pointerdown',restart);
+  track.addEventListener('pointerdown',interact,{passive:true});
+  track.addEventListener('touchstart',interact,{passive:true});
+  track.addEventListener('touchend',function(){schedule(5500);},{passive:true});
   var hero=track.closest('.ref-hero');
+  if(hero&&window.matchMedia&&
+     window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    hero.addEventListener('mouseenter',function(){hoverHold=true;});
+    hero.addEventListener('mouseleave',function(){
+      hoverHold=false;schedule(2500);});
+  }
   if(hero){
-    hero.addEventListener('mouseenter',function(){clearInterval(timer);});
-    hero.addEventListener('mouseleave',restart);
-    hero.addEventListener('focusin',function(){clearInterval(timer);});
-    hero.addEventListener('focusout',restart);
+    hero.addEventListener('focusin',function(ev){
+      try{focusHold=!!(ev.target&&ev.target.matches&&
+        ev.target.matches(':focus-visible'));}catch(e){focusHold=false;}
+    });
+    hero.addEventListener('focusout',function(){
+      focusHold=false;schedule(3500);});
   }
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden){clearInterval(timer);}else{restart();}
+    if(!document.hidden){schedule(1800);}
   });
-  restart();
+  schedule(DELAY);
 })();
 
 // I4 sticky compact header: slim down once the page scrolls. The drawer
