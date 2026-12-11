@@ -137,29 +137,6 @@ if('IntersectionObserver' in window){
   });
 }
 
-/* D6 collection sliders: arrow buttons scroll the track; touch swipe is
-   native (the track is a scrollable row, so JS-off keeps every card
-   reachable and visible). */
-document.querySelectorAll('[data-slider]').forEach(function(w){
-  var track=w.querySelector('.track');
-  var prev=w.parentElement.querySelector('[data-prev]');
-  var next=w.parentElement.querySelector('[data-next]');
-  if(!track||!prev||!next){return;}
-  function step(){return Math.max(240,Math.min(track.clientWidth*0.85,640));}
-  function upd(){
-    prev.disabled=track.scrollLeft<=4;
-    next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
-  }
-  prev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'});});
-  next.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'});});
-  var tick=false;
-  track.addEventListener('scroll',function(){
-    if(!tick){tick=true;requestAnimationFrame(function(){upd();tick=false;});}
-  });
-  window.addEventListener('resize',upd);
-  upd();
-});
-
 // D6 Home hero slider: arrows, dots, swipe (native scroll) and gentle
 // auto-advance that pauses on interaction. Content is visible without JS.
 (function(){
