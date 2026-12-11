@@ -245,7 +245,10 @@ if('IntersectionObserver' in window){
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var note=document.querySelector('[data-newsletter-note]');
-    if(note)note.innerHTML='<span class="news-success"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Thanks for your interest. Subscriptions open when the store launches.</span>';
+    var success=document.querySelector('[data-newsletter-success]');
+    form.hidden=true;
+    if(note)note.hidden=true;
+    if(success){success.hidden=false;success.classList.add('show');}
     form.reset();
   });
 })();
