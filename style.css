@@ -509,4 +509,15 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .qty{flex:0 0 auto}
 .title-band{padding:34px 0 28px}
 }
+/* List view (v7): stated after every media query so the one-per-row
+   layout can never be overridden by the grid column rules above.
+   Photo left, title and price line right, at phone and desktop. */
+.store-grid.list-view{grid-template-columns:1fr}
+.store-grid.list-view .ref-card{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch}
+.store-grid.list-view .ref-img{aspect-ratio:auto;height:100%;min-height:170px}
+.store-grid.list-view .ref-body{display:flex;flex-direction:column;justify-content:center;min-height:0;text-align:left}
+@media (max-width:520px){
+.store-grid.list-view .ref-card{grid-template-columns:130px minmax(0,1fr)}
+.store-grid.list-view .ref-img{min-height:150px}
+}
 

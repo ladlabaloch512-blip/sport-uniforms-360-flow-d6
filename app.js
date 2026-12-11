@@ -88,9 +88,10 @@ document.querySelectorAll('[data-customizer-send]').forEach(function(btn){
     window.open('https://wa.me/14067438678?text='+encodeURIComponent(parts.join(' ')),'_blank');
   });
 });
-document.querySelectorAll('.swatch').forEach(function(sw){
+document.querySelectorAll('[data-customizer] .swatch').forEach(function(sw){
   sw.addEventListener('click',function(){
     var panel=sw.closest('[data-customizer]');
+    if(!panel){return;}
     panel.querySelectorAll('.swatch').forEach(function(s){s.classList.remove('sel')});
     sw.classList.add('sel');
   });
@@ -237,8 +238,12 @@ document.querySelectorAll('[data-slider]').forEach(function(w){
       sorted.forEach(function(c){grid.appendChild(c);});
     });
     document.querySelectorAll('[data-view]').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.classList.contains('act')?'true':'false');
       btn.addEventListener('click',function(){
-        document.querySelectorAll('[data-view]').forEach(function(b){b.classList.toggle('act',b===btn);});
+        document.querySelectorAll('[data-view]').forEach(function(b){
+          b.classList.toggle('act',b===btn);
+          b.setAttribute('aria-pressed',b===btn?'true':'false');
+        });
         grid.classList.toggle('list-view',btn.getAttribute('data-view')==='list');
       });
     });
@@ -271,15 +276,19 @@ document.querySelectorAll('[data-slider]').forEach(function(w){
         +', Quantity: '+qty+'. Please confirm the price.';
       order.href='https://wa.me/14067438678?text='+encodeURIComponent(text);
     }
-    product.querySelectorAll('[data-size-row] .opt-btn, [data-colour-row] .swatch').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var row=btn.parentElement;
-        row.querySelectorAll('button').forEach(function(b){
-          b.classList.toggle('act',b===btn);
-          b.setAttribute('aria-pressed',b===btn?'true':'false');
-        });
-        upd();
+    /* Delegated option wiring: one handler on the product block, so a
+       size/colour tap can never be lost to a missing per-button binding.
+       The row is found from the tapped button itself. */
+    product.addEventListener('click',function(ev){
+      var btn=ev.target.closest('[data-size-row] .opt-btn, [data-colour-row] .swatch');
+      if(!btn||!product.contains(btn)){return;}
+      var row=btn.closest('[data-size-row],[data-colour-row]');
+      if(!row){return;}
+      row.querySelectorAll('button').forEach(function(b){
+        b.classList.toggle('act',b===btn);
+        b.setAttribute('aria-pressed',b===btn?'true':'false');
       });
+      upd();
     });
     var minus=document.querySelector('[data-qty-minus]');
     var plus=document.querySelector('[data-qty-plus]');
