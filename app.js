@@ -159,6 +159,8 @@ if('IntersectionObserver' in window){
   function mark(){
     dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});
     slideEls.forEach(function(s,j){s.classList.toggle('act-slide',j===idx);});
+    var ctr=document.querySelector('[data-hero-counter]');
+    if(ctr)ctr.textContent=(idx+1)+' / '+slides;
   }
   function go(i){
     idx=(i+slides)%slides;
@@ -219,8 +221,15 @@ if('IntersectionObserver' in window){
   var header=document.querySelector('.home-header');
   if(!header)return;
   var ticking=false;
+  var bar=document.querySelector('[data-scroll-progress]');
   function upd(){
     header.classList.toggle('compact',window.scrollY>140);
+    document.body.classList.toggle('scrolled-deep',window.scrollY>900);
+    if(bar){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var f=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+      bar.style.transform='scaleX('+f+')';
+    }
     ticking=false;
   }
   window.addEventListener('scroll',function(){
@@ -236,7 +245,7 @@ if('IntersectionObserver' in window){
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var note=document.querySelector('[data-newsletter-note]');
-    if(note)note.textContent='Thanks for your interest. Subscriptions open when the store launches.';
+    if(note)note.innerHTML='<span class="news-success"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Thanks for your interest. Subscriptions open when the store launches.</span>';
     form.reset();
   });
 })();
@@ -352,6 +361,29 @@ if('IntersectionObserver' in window){
   });
 })();
 
+/* M1: prefetch card pictures well ahead of scroll so a fast
+   scroller never meets blank cards */
+(function(){
+  var imgs=document.querySelectorAll('.ref-card img[loading="lazy"],.sport-tile img[loading="lazy"]');
+  if(!('IntersectionObserver' in window)){imgs.forEach(function(i){i.loading='eager';});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.loading='eager';io.unobserve(en.target);}
+  });},{rootMargin:'0px 0px 1700px 0px'});
+  imgs.forEach(function(i){io.observe(i);});
+})();
+
+/* M-T4 phone expand: View All Reviews / Guides expand in place */
+document.querySelectorAll('[data-expand-btn]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var grid=btn.closest('section').querySelector('[data-expand-grid]');
+    if(!grid)return;
+    var open=grid.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?btn.textContent.replace('View All','Show Less')
+                        :btn.textContent.replace('Show Less','View All');
+  });
+});
+
 /* v14 entrance motion (Snow: add more animations). Progressive
    enhancement only: markup ships fully visible, JS adds a gentle
    rise as sections and cards enter view. Transform only (visible
@@ -397,7 +429,7 @@ if('IntersectionObserver' in window){
       entries.forEach(function(en){
         if(en.isIntersecting){settle(en.target);io.unobserve(en.target);}
       });
-    },{threshold:0.04,rootMargin:'0px 0px -6% 0px'});
+    },{threshold:0,rootMargin:'0px 0px 340px 0px'});
     els.forEach(function(el){io.observe(el);});
   }
   /* position-aware failsafe: settle only in/near viewport, re-check
@@ -407,7 +439,7 @@ if('IntersectionObserver' in window){
     els.forEach(function(el){
       if(!el.classList.contains('rv-pre')||el.classList.contains('rv-in'))return;
       var r=el.getBoundingClientRect();
-      if(r.top<vh*1.25&&r.bottom>-vh*0.25)settle(el);else pending=true;
+      if(r.top<vh*1.6&&r.bottom>-vh*0.25)settle(el);else pending=true;
     });
     if(pending)setTimeout(failsafe,1200);
   }
