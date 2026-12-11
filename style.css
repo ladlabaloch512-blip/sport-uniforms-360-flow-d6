@@ -599,7 +599,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-polo-photo img{width:100%;display:block;aspect-ratio:2.07;object-fit:cover;object-position:top}
 /* I8/M13 reviews black band, two-line heading, blue stars, summary */
 .ref-reviews{background:var(--black);padding:70px 0 76px}
-.ref-reviews-head h2{color:#fff;font-size:clamp(34px,3.6vw,50px);max-width:9ch}
+.ref-reviews-head h2{color:#fff;font-size:clamp(32px,3vw,44px);max-width:12ch}
 .ref-reviews-head .review-stars{color:#4da3e8}
 .ref-reviews-head .reviews-summary{color:#c9d4de;font-size:17px;line-height:1.6;max-width:30ch}
 .ref-reviews .review-card{background:#fff}
