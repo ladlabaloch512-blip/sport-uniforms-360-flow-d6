@@ -760,9 +760,9 @@ body.menu-open .burger{background:var(--blue)}
 html{scroll-behavior:smooth}
 ::selection{transition:background .3s ease}
 /* entrance rise (JS-added .rv/.rv-pre, settles to .rv-in then clears) */
-.rv{transition:transform .7s cubic-bezier(.22,.8,.3,1) var(--rv-d,0ms),opacity .7s ease var(--rv-d,0ms)}
-.rv-pre{transform:translateY(24px);opacity:.25}
-.rv-in{transform:none;opacity:1}
+.rv{transition:transform .7s cubic-bezier(.22,.8,.3,1) var(--rv-d,0ms)}
+.rv-pre{transform:translateY(24px)}
+.rv-in{transform:none}
 /* hero: gentle picture drift + copy entrance per active slide */
 .hero-img{overflow:hidden}
 .hero-img img{transform:scale(1.04);transition:transform .8s ease}
@@ -772,7 +772,7 @@ html{scroll-behavior:smooth}
 .hero-slide.act-slide .hero-copy h2{animation:riseIn .7s cubic-bezier(.22,.8,.3,1) .08s both}
 .hero-slide.act-slide .hero-sub{animation:riseIn .7s cubic-bezier(.22,.8,.3,1) .16s both}
 .hero-slide.act-slide .hero-actions{animation:riseIn .7s cubic-bezier(.22,.8,.3,1) .24s both}
-@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{transform:translateY(26px)}to{transform:none}}
 .hero-dot::after{transition:background .3s ease,transform .35s cubic-bezier(.22,.8,.3,1)}
 .hero-dot.act::after{transform:scaleY(1.9)}
 .hero-dot:active::after{transform:scaleY(2.4)}
@@ -809,7 +809,7 @@ html{scroll-behavior:smooth}
 .float-wa{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease;animation:floatIn .6s cubic-bezier(.22,.8,.3,1) .5s both}
 .float-wa:hover{transform:translateY(-3px) scale(1.05)}
 .float-wa:active{transform:scale(.92)}
-@keyframes floatIn{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes floatIn{from{transform:translateY(18px) scale(.8)}to{transform:none}}
 .textlink,.blog-read{transition:color .25s ease,text-underline-offset .25s ease}
 .textlink:hover,.blog-read:hover{text-underline-offset:7px}
 /* header: smooth compact, drawer slide/fade, burger morph */

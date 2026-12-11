@@ -354,10 +354,12 @@ if('IntersectionObserver' in window){
 
 /* v14 entrance motion (Snow: add more animations). Progressive
    enhancement only: markup ships fully visible, JS adds a gentle
-   rise as sections and cards enter view. Transform/opacity only,
-   staggered inside grids. Failsafes: anything already on screen
-   animates in immediately, and a timer settles everything even if
-   the observer never fires. NO reduced-motion gate anywhere -
+   rise as sections and cards enter view. Transform only (visible
+   start, no opacity component - Chat 3 R1-02), staggered inside
+   grids. Failsafe is POSITION-AWARE (Chat 3 R1-01): it only settles
+   elements in or near the viewport and re-checks on an interval, so
+   below-fold entrances are never spent unseen, while nothing in or
+   near view can stay stuck. NO reduced-motion gate anywhere -
    Snow's phone reports reduced motion and must see every animation. */
 (function(){
   var SEL='.ref-collection,.ref-why,.ref-featured,.ref-polo,.ref-reviews,'
@@ -398,8 +400,18 @@ if('IntersectionObserver' in window){
     },{threshold:0.04,rootMargin:'0px 0px -6% 0px'});
     els.forEach(function(el){io.observe(el);});
   }
-  /* hard failsafe: nothing can stay in the pre-state */
-  setTimeout(function(){els.forEach(settle);},3500);
+  /* position-aware failsafe: settle only in/near viewport, re-check
+     on an interval; below-fold elements stay for the observer */
+  function failsafe(){
+    var vh=window.innerHeight||800,pending=false;
+    els.forEach(function(el){
+      if(!el.classList.contains('rv-pre')||el.classList.contains('rv-in'))return;
+      var r=el.getBoundingClientRect();
+      if(r.top<vh*1.25&&r.bottom>-vh*0.25)settle(el);else pending=true;
+    });
+    if(pending)setTimeout(failsafe,1200);
+  }
+  setTimeout(failsafe,3500);
   window.addEventListener('load',function(){
     setTimeout(function(){
       var vh=window.innerHeight||800;
