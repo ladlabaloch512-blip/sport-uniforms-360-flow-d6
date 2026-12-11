@@ -577,7 +577,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-col-title h2::before{content:"";display:block;width:56px;height:4px;background:var(--blue);margin:0 auto 16px}
 .ref-collection{padding-bottom:44px}
 /* I3 picture-only card finish: design chip + view chip, O2 zoom kept */
-.design-chip{position:absolute;right:0;bottom:10px;background:var(--ink);color:#fff;font:700 11px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
+.design-chip{position:absolute;right:0;bottom:5px;min-width:42%;text-align:center;background:var(--ink);color:#fff;font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
 .view-chip{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);font:700 12px var(--head);letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;opacity:0;transition:opacity .2s ease}
 .ref-card:hover .view-chip,.ref-card:focus-visible .view-chip{opacity:1}
 @media (hover:none){.view-chip{opacity:1}}
