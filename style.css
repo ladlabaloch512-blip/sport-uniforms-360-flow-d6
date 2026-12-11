@@ -274,7 +274,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-img{position:relative;display:block;aspect-ratio:1;background:var(--skysoft);overflow:hidden}
 .ref-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .ref-card:hover .ref-img img{transform:scale(1.035)}
-.ref-badge{position:absolute;left:0;top:14px;background:var(--blue);color:#fff;font:700 13px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px}
+.ref-badge{position:absolute;left:0;top:10px;background:var(--blue);color:#fff;font:700 11px var(--head);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
 .ref-body{display:block;background:var(--soft);padding:16px;min-height:104px}
 .ref-name{display:block;font-weight:700;font-size:17px;line-height:1.35}
 .ref-price{display:block;margin-top:10px;color:var(--blue);font-weight:700}
@@ -378,7 +378,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 
 /* Home grid sections (v8, Snow: hero is the only slider; every section
    below it is a normal product grid, first 8 products + View All) */
-.home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .viewall-row{text-align:center;margin:26px 0 10px}
 .home-viewall{min-width:220px;text-align:center}
 .home-review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -389,7 +389,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .home-review-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
-.home-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.home-grid{grid-template-columns:repeat(2,1fr);gap:10px}
 .home-review-grid{grid-template-columns:1fr}
 .home-viewall{width:100%}
 }
@@ -410,12 +410,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .view-btn.act{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sort-label{display:flex;align-items:center;gap:10px;font-weight:600}
 .sort-label select{min-height:48px;border:1px solid var(--line);padding:0 12px;font:16px var(--body);background:#fff;color:var(--ink)}
-.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .store-grid .ref-card{flex:none}
 .store-grid.list-view{grid-template-columns:1fr}
-.store-grid.list-view .ref-card{display:grid;grid-template-columns:220px 1fr}
-.store-grid.list-view .ref-img{aspect-ratio:auto;height:100%;min-height:170px}
-.store-grid.list-view .ref-body{display:flex;flex-direction:column;justify-content:center}
+.store-grid.list-view .ref-img{aspect-ratio:21/9}
 .index-grid{grid-template-columns:repeat(3,1fr)}
 .store-empty{padding:28px 0;color:var(--mut);font-weight:600}
 .store-pager{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);padding:14px 18px;margin-top:26px;font-size:15px}
@@ -432,10 +430,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
 .tag-chip{border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
 .tag-chip:hover{border-color:var(--blue);color:var(--blue)}
-.recent-row{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:8px 0;min-height:44px}
-.recent-row img{width:64px;height:64px;object-fit:cover;flex:0 0 64px}
-.recent-name{display:block;font-weight:700;line-height:1.3}
-.recent-price{display:block;color:var(--blue);font-weight:700;font-size:14px;margin-top:3px}
+.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.recent-row{position:relative;display:block;text-decoration:none;min-height:44px;overflow:hidden;background:var(--skysoft)}
+.recent-row img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.recent-row .ref-badge{top:6px;font-size:9px;padding:3px 5px}
 .uniforms-sports{margin-top:36px}
 .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
 .gallery-main{position:relative;background:var(--skysoft)}
@@ -493,20 +491,20 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .store-toolbar{flex-wrap:wrap}
 }
 @media (max-width:520px){
-.store-grid.list-view .ref-card{grid-template-columns:130px 1fr}
+.store-grid.list-view .ref-img{aspect-ratio:16/10}
 .buy-row .order-btn,.buy-row .btn-outline{flex:1 1 100%}
 .qty{flex:0 0 auto}
 .title-band{padding:34px 0 28px}
 }
-/* List view (v7): stated after every media query so the one-per-row
-   layout can never be overridden by the grid column rules above.
-   Photo left, title and price line right, at phone and desktop. */
+/* List view (v7 layout, v10 picture only): stated after every media
+   query so the one-per-row layout can never be overridden by the grid
+   column rules above. No detail text beside the picture (Snow's
+   order), so the picture fills the whole row as a wide picture row;
+   the whole row is the link to the product page. */
 .store-grid.list-view{grid-template-columns:1fr}
-.store-grid.list-view .ref-card{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch}
-.store-grid.list-view .ref-img{aspect-ratio:auto;height:100%;min-height:170px}
-.store-grid.list-view .ref-body{display:flex;flex-direction:column;justify-content:center;min-height:0;text-align:left}
+.store-grid.list-view .ref-card{display:block}
+.store-grid.list-view .ref-img{aspect-ratio:21/9;height:auto;min-height:0}
 @media (max-width:520px){
-.store-grid.list-view .ref-card{grid-template-columns:130px minmax(0,1fr)}
-.store-grid.list-view .ref-img{min-height:150px}
+.store-grid.list-view .ref-img{aspect-ratio:16/10;min-height:0}
 }
 
