@@ -151,14 +151,19 @@ if('IntersectionObserver' in window){
 (function(){
   var track=document.querySelector('[data-hero-track]');
   if(!track)return;
-  var slides=track.children.length;
+  var slideEls=[].slice.call(track.children);
+  var slides=slideEls.length;
   var dots=[].slice.call(document.querySelectorAll('[data-hero-dot]'));
   var idx=0,timer=null,hoverHold=false,focusHold=false;
   var DELAY=4000;
+  function mark(){
+    dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});
+    slideEls.forEach(function(s,j){s.classList.toggle('act-slide',j===idx);});
+  }
   function go(i){
     idx=(i+slides)%slides;
     track.scrollTo({left:track.clientWidth*idx,behavior:'smooth'});
-    dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});
+    mark();
   }
   function schedule(ms){
     clearTimeout(timer);
@@ -179,8 +184,7 @@ if('IntersectionObserver' in window){
     if(ticking)return;ticking=true;
     requestAnimationFrame(function(){
       var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
-      if(i!==idx){idx=Math.min(slides-1,Math.max(0,i));
-        dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});}
+      if(i!==idx){idx=Math.min(slides-1,Math.max(0,i));mark();}
       ticking=false;
     });
   },{passive:true});
@@ -205,6 +209,7 @@ if('IntersectionObserver' in window){
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden){schedule(1800);}
   });
+  mark();
   schedule(DELAY);
 })();
 
@@ -284,6 +289,10 @@ if('IntersectionObserver' in window){
   if(main){
     document.querySelectorAll('[data-thumb]').forEach(function(t){
       t.addEventListener('click',function(){
+        if(main.getAttribute('src')!==t.getAttribute('data-thumb')){
+          main.classList.remove('gal-swap');void main.offsetWidth;
+          main.classList.add('gal-swap');
+        }
         main.src=t.getAttribute('data-thumb');
         document.querySelectorAll('[data-thumb]').forEach(function(x){x.classList.toggle('act',x===t);});
       });
@@ -323,8 +332,10 @@ if('IntersectionObserver' in window){
     });
     var minus=document.querySelector('[data-qty-minus]');
     var plus=document.querySelector('[data-qty-plus]');
-    if(minus)minus.addEventListener('click',function(){qtyInput.value=Math.max(1,(parseInt(qtyInput.value,10)||1)-1);upd();});
-    if(plus)plus.addEventListener('click',function(){qtyInput.value=(parseInt(qtyInput.value,10)||1)+1;upd();});
+    function qtyPop(){qtyInput.classList.remove('qty-pop');void qtyInput.offsetWidth;
+      qtyInput.classList.add('qty-pop');}
+    if(minus)minus.addEventListener('click',function(){qtyInput.value=Math.max(1,(parseInt(qtyInput.value,10)||1)-1);upd();qtyPop();});
+    if(plus)plus.addEventListener('click',function(){qtyInput.value=(parseInt(qtyInput.value,10)||1)+1;upd();qtyPop();});
     if(qtyInput)qtyInput.addEventListener('change',upd);
     upd();
   }
@@ -338,6 +349,65 @@ if('IntersectionObserver' in window){
         p.hidden=p.getAttribute('data-panel')!==btn.getAttribute('data-tab');
       });
     });
+  });
+})();
+
+/* v14 entrance motion (Snow: add more animations). Progressive
+   enhancement only: markup ships fully visible, JS adds a gentle
+   rise as sections and cards enter view. Transform/opacity only,
+   staggered inside grids. Failsafes: anything already on screen
+   animates in immediately, and a timer settles everything even if
+   the observer never fires. NO reduced-motion gate anywhere -
+   Snow's phone reports reduced motion and must see every animation. */
+(function(){
+  var SEL='.ref-collection,.ref-why,.ref-featured,.ref-polo,.ref-reviews,'
+    +'.ref-newsletter,.ref-blog,.ref-need,.trust-strip,.title-band,'
+    +'.pagehead,.store-toolbar,.product-layout,.product-tabs,.related,'
+    +'.why,.featured,.custom,.process,.guides,.rows,.catgrid-sec,'
+    +'.sportfeat,.sizesec,.ordering,.about,.faqsec,.contact,.footer';
+  var CARD='.home-grid .ref-card,.store-grid .ref-card,.review-card,'
+    +'.blog-card,.why-checks li,.trust-in p,.stepcard,.guide,.catcard,'
+    +'.recent-row,.desc-gallery img,.ref-feat-thumbs img,.thumb';
+  var els=[];
+  document.querySelectorAll(SEL).forEach(function(el){els.push(el);});
+  document.querySelectorAll(CARD).forEach(function(el,i){
+    el.style.setProperty('--rv-d',((i%8)*55)+'ms');els.push(el);
+  });
+  if(!els.length)return;
+  function settle(el){
+    if(el.classList.contains('rv-in'))return;
+    el.classList.add('rv-in');
+    setTimeout(function(){el.classList.remove('rv','rv-pre','rv-in');
+      el.style.removeProperty('--rv-d');},1100);
+  }
+  els.forEach(function(el){el.classList.add('rv','rv-pre');});
+  /* force a frame so the pre-state paints, then release on-screen
+     elements at once (visible on load, gentle rise-in) */
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    var vh=window.innerHeight||800;
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<vh&&r.bottom>0)settle(el);
+    });
+  });});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){settle(en.target);io.unobserve(en.target);}
+      });
+    },{threshold:0.04,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+  /* hard failsafe: nothing can stay in the pre-state */
+  setTimeout(function(){els.forEach(settle);},3500);
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var vh=window.innerHeight||800;
+      els.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.top<vh)settle(el);
+      });
+    },400);
   });
 })();
 

@@ -748,3 +748,170 @@ body.menu-open .burger{background:var(--blue)}
 .sportrow{padding:16px}
 .why,.featured{margin-left:10px;margin-right:10px;border-radius:24px}
 }
+
+/* ---- v14 animation layer (Snow: add more animations) ----
+   Richer smooth motion across Home and store. HARD RULE: never
+   reduced-motion gated - no prefers-reduced-motion rule exists in
+   this stylesheet, so Snow's phone (which reports reduced motion)
+   sees every animation. Transform/opacity/shadow only, no layout
+   shift, nothing hidden waiting for scroll (entrance pre-state is
+   JS-added, gentle, and always settles). */
+/* page feel */
+html{scroll-behavior:smooth}
+::selection{transition:background .3s ease}
+/* entrance rise (JS-added .rv/.rv-pre, settles to .rv-in then clears) */
+.rv{transition:transform .7s cubic-bezier(.22,.8,.3,1) var(--rv-d,0ms),opacity .7s ease var(--rv-d,0ms)}
+.rv-pre{transform:translateY(24px);opacity:.25}
+.rv-in{transform:none;opacity:1}
+/* hero: gentle picture drift + copy entrance per active slide */
+.hero-img{overflow:hidden}
+.hero-img img{transform:scale(1.04);transition:transform .8s ease}
+.hero-slide.act-slide .hero-img img{animation:heroDrift 5.2s ease-out forwards}
+@keyframes heroDrift{from{transform:scale(1.1) translateX(1.6%)}to{transform:scale(1.02) translateX(0)}}
+.hero-slide.act-slide .hero-small{animation:riseIn .65s cubic-bezier(.22,.8,.3,1) both}
+.hero-slide.act-slide .hero-copy h2{animation:riseIn .7s cubic-bezier(.22,.8,.3,1) .08s both}
+.hero-slide.act-slide .hero-sub{animation:riseIn .7s cubic-bezier(.22,.8,.3,1) .16s both}
+.hero-slide.act-slide .hero-actions{animation:riseIn .7s cubic-bezier(.22,.8,.3,1) .24s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-dot::after{transition:background .3s ease,transform .35s cubic-bezier(.22,.8,.3,1)}
+.hero-dot.act::after{transform:scaleY(1.9)}
+.hero-dot:active::after{transform:scaleY(2.4)}
+.hero-controls{transition:box-shadow .3s ease,transform .3s ease}
+.hero-arrow{transition:background .25s ease,transform .2s ease,box-shadow .25s ease}
+.hero-arrow:hover{transform:scale(1.08)}
+.hero-arrow:active{transform:scale(.92)}
+.hero-arrow svg{transition:transform .25s ease}
+[data-hero-prev]:hover svg{transform:translateX(-2px)}
+[data-hero-next]:hover svg{transform:translateX(2px)}
+/* cards: lift, zoom, tap feedback, smooth shadow */
+.ref-card{transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
+.ref-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(10,35,60,.22)}
+.ref-card:active{transform:scale(.97);transition-duration:.12s}
+.ref-img img{transition:transform .55s cubic-bezier(.22,.8,.3,1)}
+.ref-card:hover .ref-img img{transform:scale(1.07)}
+.blog-card,.review-card,.catcard,.guide,.stepcard,.recent-row{transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
+.blog-card:hover,.catcard:hover,.guide:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(10,35,60,.20)}
+.review-card:hover,.stepcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(10,35,60,.16)}
+.blog-card:active,.catcard:active,.guide:active{transform:scale(.98)}
+.blog-img img,.gimg img,.pimg img{transition:transform .55s cubic-bezier(.22,.8,.3,1)}
+.blog-card:hover .blog-img img,.guide:hover .gimg img,.catcard:hover .pimg img{transform:scale(1.06)}
+.recent-row img{transition:transform .45s ease}
+.recent-row:hover img{transform:scale(1.08)}
+.sportrow{transition:transform .35s ease,box-shadow .35s ease}
+.sportrow:hover{transform:translateY(-3px);box-shadow:var(--sh-card)}
+/* buttons: one micro-interaction language */
+.btn-solid,.hero-btn,.bigwa,.submit,.sr-wa,.btn-dark,.btn-outline,.hphone,.drawer-wa,.hero-size,.newsletter-form button,.order-btn{transition:transform .25s cubic-bezier(.22,.8,.3,1),background .25s ease,color .25s ease,box-shadow .3s ease,border-color .25s ease}
+.btn-solid:hover,.hero-btn:hover,.bigwa:hover,.submit:hover,.sr-wa:hover,.btn-dark:hover,.hphone:hover,.newsletter-form button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,60,110,.28)}
+.btn-outline:hover{transform:translateY(-2px);box-shadow:var(--sh-card)}
+.btn-solid:active,.hero-btn:active,.bigwa:active,.submit:active,.sr-wa:active,.btn-dark:active,.btn-outline:active,.hphone:active,.drawer-wa:active,.hero-size:active,.newsletter-form button:active{transform:scale(.96);transition-duration:.1s}
+.bigwa svg,.float-wa svg{transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+.bigwa:hover svg{transform:scale(1.15) rotate(-6deg)}
+.float-wa{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease;animation:floatIn .6s cubic-bezier(.22,.8,.3,1) .5s both}
+.float-wa:hover{transform:translateY(-3px) scale(1.05)}
+.float-wa:active{transform:scale(.92)}
+@keyframes floatIn{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}
+.textlink,.blog-read{transition:color .25s ease,text-underline-offset .25s ease}
+.textlink:hover,.blog-read:hover{text-underline-offset:7px}
+/* header: smooth compact, drawer slide/fade, burger morph */
+.header{transition:box-shadow .35s ease}
+.home-header .hwrap{transition:min-height .4s cubic-bezier(.22,.8,.3,1)}
+.brand img{transition:height .4s cubic-bezier(.22,.8,.3,1)}
+.brand-word{transition:font-size .3s ease}
+.dnav a{transition:background .25s ease,color .25s ease,transform .25s ease}
+.dnav a:hover{transform:translateY(-1px)}
+.dnav a:active{transform:scale(.95)}
+.burger{transition:background .3s ease,transform .2s ease,box-shadow .3s ease}
+.burger:active{transform:scale(.92)}
+.burger span{transition:transform .38s cubic-bezier(.22,.8,.3,1),opacity .25s ease}
+.drawer{transform:translateY(-10px);opacity:0;transition:max-height .42s cubic-bezier(.22,.8,.3,1),padding .42s cubic-bezier(.22,.8,.3,1),transform .42s cubic-bezier(.22,.8,.3,1),opacity .32s ease,visibility 0s linear .42s}
+.drawer.open{transform:none;opacity:1;transition:max-height .42s cubic-bezier(.22,.8,.3,1),padding .42s cubic-bezier(.22,.8,.3,1),transform .42s cubic-bezier(.22,.8,.3,1),opacity .32s ease}
+.drawer a{transition:background .25s ease,color .25s ease,transform .35s cubic-bezier(.22,.8,.3,1),opacity .35s ease}
+.drawer.open nav a{animation:drawerIn .45s cubic-bezier(.22,.8,.3,1) both}
+.drawer.open nav a:nth-child(2){animation-delay:.04s}
+.drawer.open nav a:nth-child(3){animation-delay:.08s}
+.drawer.open nav a:nth-child(4){animation-delay:.12s}
+.drawer.open nav a:nth-child(5){animation-delay:.16s}
+.drawer.open nav a:nth-child(6){animation-delay:.2s}
+.drawer.open nav a:nth-child(7){animation-delay:.24s}
+.drawer.open nav a:nth-child(8){animation-delay:.28s}
+.drawer.open nav a:nth-child(n+9){animation-delay:.32s}
+@keyframes drawerIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.drawer a:active{transform:scale(.98)}
+/* trust pills, checklist, reviews, newsletter, footer touches */
+.trust-in p{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease}
+.trust-in p:hover{transform:translateY(-3px);box-shadow:var(--sh-card)}
+.trust-in p::before{transition:transform .3s ease}
+.trust-in p:hover::before{transform:scale(1.5)}
+.why-checks li{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,background .3s ease}
+.why-checks li:hover{transform:translateX(5px);box-shadow:var(--sh-soft)}
+.why-checks li::before{transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+.why-checks li:hover::before{transform:scale(1.3) rotate(-6deg)}
+.review-stars{transition:letter-spacing .4s ease}
+.review-card:hover .review-stars{letter-spacing:5px}
+.ref-why-photo img,.ref-polo-photo img,.ref-feat-main img{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.ref-why-photo:hover img,.ref-polo-photo:hover img{transform:scale(1.03)}
+.ref-why-photo,.ref-polo-photo{overflow:hidden;border-radius:var(--r-panel)}
+.ref-feat-thumbs img{transition:transform .4s ease,box-shadow .3s ease}
+.ref-feat-thumbs img:hover{transform:translateY(-4px) scale(1.03);box-shadow:var(--sh-card)}
+.newsletter-form input{transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
+.newsletter-form input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,92,173,.18),var(--sh-soft)}
+.fnav a,.topbar a,.crumbs a,.side-links a,.tag-chip{transition:background .25s ease,color .25s ease,transform .25s ease}
+.fnav a:hover{transform:translateX(4px)}
+.side-links a:hover{transform:translateX(4px)}
+.tag-chip:hover{transform:translateY(-2px)}
+.tag-chip:active,.crumbs a:active{transform:scale(.95)}
+/* store + product pages */
+.view-btn{transition:background .25s ease,color .25s ease,transform .2s ease,box-shadow .3s ease}
+.view-btn:hover{transform:translateY(-2px)}
+.view-btn:active{transform:scale(.92)}
+.sort-label select,.side-search input{transition:border-color .3s ease,box-shadow .3s ease}
+.sort-label select:focus,.side-search input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,92,173,.16)}
+.side-search button{transition:background .25s ease,transform .2s ease}
+.side-search button:hover{background:var(--blue);transform:scale(1.06)}
+.side-search button:active{transform:scale(.92)}
+.gallery-main img{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.gallery-main:hover img{transform:scale(1.04)}
+.gallery-main img.gal-swap{animation:galSwap .5s cubic-bezier(.22,.8,.3,1)}
+@keyframes galSwap{from{opacity:.25;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+.thumb{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,outline-color .25s ease}
+.thumb:hover{transform:translateY(-4px)}
+.thumb:active{transform:scale(.95)}
+.thumb.act{transform:translateY(-3px)}
+.thumb img{transition:transform .45s ease}
+.thumb:hover img{transform:scale(1.07)}
+.opt-btn,.swatch{transition:transform .22s cubic-bezier(.22,.8,.3,1),background .25s ease,color .25s ease,border-color .25s ease,box-shadow .3s ease}
+.opt-btn:hover,.swatch:hover{transform:translateY(-2px);box-shadow:var(--sh-soft)}
+.opt-btn:active,.swatch:active{transform:scale(.93)}
+.opt-btn.act,.swatch.act{animation:optPop .38s cubic-bezier(.22,.8,.3,1)}
+@keyframes optPop{0%{transform:scale(.9)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+.swatch span{transition:transform .3s ease}
+.swatch:hover span{transform:scale(1.06)}
+.qty button{transition:background .2s ease,transform .15s ease,color .2s ease}
+.qty button:hover{background:var(--skysoft);color:var(--blue)}
+.qty button:active{transform:scale(.85)}
+.qty input.qty-pop{animation:qtyPop .35s cubic-bezier(.22,.8,.3,1)}
+@keyframes qtyPop{0%{transform:scale(1)}40%{transform:scale(1.22);color:var(--blue)}100%{transform:scale(1)}}
+.tab-btn{transition:background .3s ease,transform .2s ease,box-shadow .3s ease}
+.tab-btn:hover{transform:translateY(-2px)}
+.tab-btn:active{transform:scale(.97)}
+.tab-panel:not([hidden]){animation:panelIn .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.desc-gallery img{transition:transform .45s ease,box-shadow .3s ease}
+.desc-gallery img:hover{transform:translateY(-4px) scale(1.03);box-shadow:var(--sh-card)}
+/* inner pages + forms */
+.quoteform input,.quoteform select,.quoteform textarea{transition:border-color .3s ease,box-shadow .3s ease}
+.quoteform input:focus,.quoteform select:focus,.quoteform textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,92,173,.16)}
+.faq summary{transition:background .25s ease,color .25s ease}
+.faq summary:hover{color:var(--blue)}
+.faq summary::after{transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+.faq details[open ] summary::after{transform:rotate(180deg)}
+.cust-list li{transition:transform .3s ease,padding-left .3s ease}
+.cust-list li:hover{transform:translateX(5px)}
+.sr-img img,.sf-photo img,.about-grid img,.cust-photo img,.feat-photo img,.sf-pair figure img{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.sr-img,.sf-photo,.cust-photo{overflow:hidden;border-radius:var(--r-panel)}
+.sportrow:hover .sr-img img,.sf-photo:hover img,.cust-photo:hover img{transform:scale(1.04)}
+.step{transition:transform .3s ease,box-shadow .3s ease}
+.step:hover{transform:translateX(5px);box-shadow:var(--sh-soft)}
+/* heading rule draws in with its section */
+.ref-col-title h2::before{transition:width .8s cubic-bezier(.22,.8,.3,1) .15s}
+.rv-pre .ref-col-title h2::before{width:0}
