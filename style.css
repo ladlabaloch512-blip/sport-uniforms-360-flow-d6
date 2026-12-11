@@ -603,6 +603,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-reviews-head .review-stars{color:#4da3e8}
 .ref-reviews-head .reviews-summary{color:#c9d4de;font-size:17px;line-height:1.6;max-width:30ch}
 .ref-reviews .review-card{background:#fff}
+@media (max-width:900px){.ref-reviews-head h2{max-width:none}}
 /* M6 blog picture first on phone + I14 read link */
 .blog-read{display:inline-block;margin-top:14px;font:700 14.5px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:3px}
 @media (max-width:900px){
