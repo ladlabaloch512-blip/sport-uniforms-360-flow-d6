@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport Uniforms 360 - Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/logo-trim.jpg">
+<link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<div id="loginView" class="login-wrap" hidden>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <img class="login-logo" src="../img/logo-trim.jpg" alt="Sport Uniforms 360 logo">
+    <h1>Admin Login</h1>
+    <p class="mode-badge" id="loginModeBadge">Preview mode</p>
+    <p class="login-note" id="loginNote">Preview admin. Edits are stored in this browser only and are not live on the store.</p>
+    <label>Username
+      <input name="username" type="text" autocomplete="username" required value="admin">
+    </label>
+    <label>Password
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <p class="form-error" id="loginError" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log In</button>
+    <p class="login-foot"><a href="../index.html">Back to store</a></p>
+  </form>
+</div>
+
+<div id="appView" class="app" hidden>
+  <header class="topbar">
+    <button type="button" class="icon-btn burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <img class="top-logo" src="../img/logo-trim.jpg" alt="">
+    <div class="top-title">
+      <strong>Sport Uniforms 360</strong>
+      <span class="mode-badge small" id="topModeBadge">Preview mode</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-ghost btn-sm" href="../index.html" target="_blank" rel="noopener">View Store</a>
+      <span class="top-user" id="topUser"></span>
+      <button type="button" class="btn btn-dark btn-sm" id="logoutBtn">Log Out</button>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="sidebar" id="sidebar" aria-label="Admin modules"></nav>
+    <div class="scrim" id="scrim" hidden></div>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+
+<script src="config.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

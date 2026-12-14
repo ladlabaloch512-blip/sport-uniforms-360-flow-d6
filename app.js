@@ -24,7 +24,7 @@ document.querySelectorAll('[data-quote-form]').forEach(function(f){
     f.querySelectorAll('input[type="file"][data-msg-file]').forEach(function(el){
       if(el.files && el.files.length){parts.push(el.getAttribute('data-msg-file')+': '+el.files[0].name);}
     });
-    window.open('https://wa.me/14067438678?text='+encodeURIComponent(parts.join(' ')),'_blank');
+    window.open((window.SU360_WA_LINK||'https://wa.me/14067438678')+'?text='+encodeURIComponent(parts.join(' ')),'_blank');
   });
 });
 /* Upload box (D5 quote form): show the chosen file name; drag and drop works.
@@ -85,7 +85,7 @@ document.querySelectorAll('[data-customizer-send]').forEach(function(btn){
     panel.querySelectorAll('.swatch.sel').forEach(function(sw){
       parts.push('Colour: '+sw.getAttribute('data-colour'));
     });
-    window.open('https://wa.me/14067438678?text='+encodeURIComponent(parts.join(' ')),'_blank');
+    window.open((window.SU360_WA_LINK||'https://wa.me/14067438678')+'?text='+encodeURIComponent(parts.join(' ')),'_blank');
   });
 });
 document.querySelectorAll('[data-customizer] .swatch').forEach(function(sw){
@@ -303,11 +303,12 @@ if('IntersectionObserver' in window){
   if(main){
     document.querySelectorAll('[data-thumb]').forEach(function(t){
       t.addEventListener('click',function(){
-        if(main.getAttribute('src')!==t.getAttribute('data-thumb')){
+        if(main.getAttribute('src')!==(t.getAttribute('data-thumb')||'')){
           main.classList.remove('gal-swap');void main.offsetWidth;
           main.classList.add('gal-swap');
         }
-        main.src=t.getAttribute('data-thumb');
+        var thumbImg=t.querySelector('img');
+        main.src=t.getAttribute('data-thumb')||(thumbImg?thumbImg.src:'');
         document.querySelectorAll('[data-thumb]').forEach(function(x){x.classList.toggle('act',x===t);});
       });
     });
@@ -328,7 +329,7 @@ if('IntersectionObserver' in window){
         +'). Size: '+chosen('[data-size-row]','data-size')
         +', Colour: '+chosen('[data-colour-row]','data-colour')
         +', Quantity: '+qty+'. Please confirm the price.';
-      order.href='https://wa.me/14067438678?text='+encodeURIComponent(text);
+      order.href=(window.SU360_WA_LINK||'https://wa.me/14067438678')+'?text='+encodeURIComponent(text);
       var cs=product.querySelector('[data-chosen-size]');
       var cc=product.querySelector('[data-chosen-colour]');
       if(cs)cs.textContent=chosen('[data-size-row]','data-size');

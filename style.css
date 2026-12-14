@@ -1363,6 +1363,16 @@ transition:color .25s ease,background .25s ease,transform .25s ease}
 .sizetable tbody tr:hover{background:var(--skysoft)}
 .quoteform h3{display:flex;align-items:center;gap:10px}
 .quoteform h3::after{content:"";flex:1;height:3px;border-radius:99px;background:rgba(10,92,173,.18)}
+/* v19 data layer: price sits BELOW the picture, never on it, and only
+   when price display is ON in the admin (clean cards otherwise) */
+.card-price{display:block;padding:12px 16px 14px;background:#fff;
+color:var(--blue);font:700 17px var(--head)}
+.card-price s{color:var(--muted);font-weight:600;font-size:14px;margin-left:6px}
+.social-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px}
+.social-row a{color:#fff;font-weight:600;text-decoration:none;
+display:inline-flex;align-items:center;min-height:44px}
+.social-row a:hover{color:var(--sky)}
+[hidden]{display:none!important}
 /* back-to-top + float polish */
 .back-top{transition:opacity .35s ease,transform .35s cubic-bezier(.22,.8,.3,1),background .25s ease}
 .back-top:hover{background:var(--blue);transform:translateY(-3px)}
