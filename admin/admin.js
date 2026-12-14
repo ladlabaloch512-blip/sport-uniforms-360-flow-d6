@@ -531,9 +531,23 @@ var MODULES = {
   homeSections: {
     title: "Home Sections", singular: "Home Section", collection: "homeSections",
     sub: "Home page sections in order. Hide, reorder, rename, or change how many cards a collection shows.",
-    rowTitle: function (i) { return i.heading || i.id; },
+    rowTitle: function (i) {
+      if (i.heading) return i.heading;
+      var names = { trust: "Trust Strip", sportTiles: "Shop by Sport",
+        why: "Why Choose Us?", featured: "Featured Product",
+        promo: "Promo Panel", reviews: "Reviews",
+        newsletter: "Newsletter", blog: "Latest Blog",
+        need: "Need More Details?", collection: "Collection" };
+      return names[i.type] || i.id;
+    },
     rowMeta: function (i) {
-      return i.type + (i.categorySlug ? " - " + i.categorySlug : "") +
+      var types = { trust: "Trust strip", sportTiles: "Sport tiles",
+        collection: "Collection", why: "Why choose us",
+        featured: "Featured", promo: "Promo", reviews: "Reviews",
+        newsletter: "Newsletter", blog: "Blog / guides",
+        need: "Contact strip" };
+      return (types[i.type] || i.type) +
+        (i.categorySlug ? " - " + i.categorySlug : "") +
         (i.type === "collection" ? " - shows " + i.cardsShown + " cards from " + (i.start || 0) : "");
     },
     fields: [

@@ -1376,3 +1376,11 @@ display:inline-flex;align-items:center;min-height:44px}
 /* back-to-top + float polish */
 .back-top{transition:opacity .35s ease,transform .35s cubic-bezier(.22,.8,.3,1),background .25s ease}
 .back-top:hover{background:var(--blue);transform:translateY(-3px)}
+/* v21 Stage 4 QA: sidebar search text never clipped; phone chip row
+   fades at the right edge so the scroll direction reads clearly */
+.side-search input{padding:0 16px}
+@media (max-width:760px){
+.cat-chips{padding-right:34px;
+-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
+mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+}

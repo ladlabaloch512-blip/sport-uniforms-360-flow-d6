@@ -1,4 +1,4 @@
-/* Sport Uniforms 360 storefront data layer (Stage 2 integration, v20).
+/* Sport Uniforms 360 storefront data layer (Stage 2 integration, v21).
  *
  * Contract (flow-d6/admin/README.md):
  *  - If localStorage "su360.storefront.override.v1" exists (written by the
@@ -15,6 +15,13 @@
  *    (window.SU360_PRODUCTION = { apiBase: "backend/api.php" } set by an
  *    inline script before this file) they POST to
  *    api.php?action=quote / ?action=newsletter instead.
+ *  - Production content (v21): with SU360_PRODUCTION set, every page load
+ *    also fetches GET api.php?action=store in the background and caches
+ *    the public document as the override above. The current page never
+ *    re-renders mid-load (the static HTML / previous cache stays fully
+ *    visible, slider and forms keep their bindings); the next page the
+ *    visitor opens renders the fresh admin content. If the API is down
+ *    or slow, nothing breaks: the static seeded HTML is the fallback.
  * This file loads BEFORE app.js so the slider, store search/sort, gallery,
  * tabs and FAQ animation bind to the re-rendered DOM. No libraries.
  */
@@ -1102,7 +1109,25 @@
     }
   }
 
+  function refreshProductionCache() {
+    var api = productionApi();
+    if (!api || !window.fetch) return;
+    try {
+      fetch(api + "?action=store", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var doc = data && data.document;
+          if (!doc || !doc.settings || !doc.products) return;
+          try {
+            localStorage.setItem(OVERRIDE_KEY, JSON.stringify(doc));
+          } catch (e) {}
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   bindForms();
+  refreshProductionCache();
   if (DOC) {
     try {
       applySettings();
@@ -1119,5 +1144,5 @@
     }
     resolveIdbImages();
   }
-  window.SU360_DATA_LAYER = { override: !!DOC, version: 20 };
+  window.SU360_DATA_LAYER = { override: !!DOC, version: 21 };
 })();

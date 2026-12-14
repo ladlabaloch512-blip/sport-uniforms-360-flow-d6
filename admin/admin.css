@@ -180,3 +180,25 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
   .modal{padding:20px 16px}
   .stat-grid{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
 }
+
+/* v3 Stage 4 screenshot QA fixes */
+/* login back link: full 44px tap area */
+.login-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}
+/* list rows: actions stay on one line, text takes the squeeze */
+.row-actions{flex:0 0 auto;flex-wrap:nowrap}
+.row-meta{overflow-wrap:break-word}
+/* empty states: solid soft panel, no dashed outline box */
+.empty{border:2px solid var(--line);background:var(--sky)}
+/* media cards: even heights, actions pinned to the card foot */
+.media-card{display:flex;flex-direction:column}
+.media-card .m-name,.media-card .m-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-card .row-actions{margin-top:auto;flex-wrap:nowrap}
+.media-card .row-actions .btn{flex:1 1 auto}
+/* keyboard focus stays visible on the sidebar */
+.side-link:focus-visible{outline:2px solid #7db9ec;outline-offset:-2px}
+@media (max-width:560px){
+  /* filter toolbar stacks full width, nothing clipped */
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar .grow,.toolbar select{flex:1 1 auto;width:100%;min-width:0}
+  .row-actions{flex-wrap:wrap}
+}
