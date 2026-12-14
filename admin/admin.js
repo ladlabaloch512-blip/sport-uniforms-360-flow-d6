@@ -834,10 +834,17 @@ function bindImageFields(root) {
   });
   $$("[data-img-pick]", root).forEach(function (btn) {
     btn.onclick = function () {
+      /* The picker replaces the modal DOM, so the field must be
+         re-queried after it closes; the old node is detached. */
       var wrap = btn.closest(".full") || root;
+      var field = $('input[type=text]', wrap);
+      var fieldName = field ? field.getAttribute("name") : "";
       openMediaPicker(function (path) {
-        var text = $('input[type=text]', wrap);
-        var preview = $("[data-img-preview]", wrap);
+        var text = fieldName
+          ? $('input[name="' + fieldName + '"]', root)
+          : $('input[type=text]', root);
+        var liveWrap = text ? (text.closest(".full") || root) : root;
+        var preview = $("[data-img-preview]", liveWrap);
         if (text) text.value = path;
         if (preview) { preview.src = resolveImg(path); preview.hidden = false; }
       });
@@ -870,7 +877,11 @@ function openEditor(modKey, item) {
       draft.slug = slugify(draft.title);
     }
     if (isNew) {
-      draft.sort = DATA[mod.collection].length + 1;
+      /* New items go first so they are visible on the store at once
+         (home sections show a limited number of cards). Reorder with
+         the arrows to move them down. */
+      DATA[mod.collection].forEach(function (x) { x.sort = (x.sort || 0) + 1; });
+      draft.sort = 1;
       DATA[mod.collection].push(draft);
     } else {
       var idx = DATA[mod.collection].map(function (x) { return x.id; }).indexOf(draft.id);
@@ -920,13 +931,17 @@ function uploadImage(file) {
 }
 function openMediaPicker(onPick, onCancel) {
   var root = $("#modalRoot");
-  var previous = root.innerHTML;
-  root.innerHTML =
-    '<div class="modal-scrim"><div class="modal"><h2>Choose Image</h2>' +
+  /* Overlay on top of the editor instead of replacing it: replacing
+     the modal DOM destroys the editor form's submit/cancel handlers. */
+  var scrim = document.createElement("div");
+  scrim.className = "modal-scrim pick-scrim";
+  scrim.innerHTML =
+    '<div class="modal"><h2>Choose Image</h2>' +
     '<p class="modal-sub">Pick from the media library.</p>' +
     '<div class="toolbar"><div class="grow"><input type="search" id="pickSearch" placeholder="Search media by name or path"></div>' +
     '<button type="button" class="btn btn-ghost" data-pick-cancel>Cancel</button></div>' +
-    '<div class="media-grid" id="pickGrid"></div></div></div>';
+    '<div class="media-grid" id="pickGrid"></div></div>';
+  root.appendChild(scrim);
   function draw(q) {
     var items = DATA.media.filter(function (m) {
       return !q || (m.name + " " + m.path).toLowerCase().indexOf(q) !== -1;
@@ -937,22 +952,21 @@ function openMediaPicker(onPick, onCancel) {
         '" alt="" loading="lazy"><span class="m-name">' + esc(m.name) +
         '</span><span class="m-path">' + esc(m.path) + "</span></button>";
     }).join("") : '<div class="empty"><strong>No media matches</strong>Try another search.</div>';
-    $$("[data-pick]").forEach(function (b) {
+    $$("[data-pick]", scrim).forEach(function (b) {
       b.onclick = function () {
-        root.innerHTML = previous;
-        bindImageFields(root);
-        onPick(b.getAttribute("data-pick"));
+        var path = b.getAttribute("data-pick");
+        scrim.remove();
+        onPick(path);
       };
     });
   }
   draw("");
-  $("#pickSearch").addEventListener("input", function (e) {
+  $("#pickSearch", scrim).addEventListener("input", function (e) {
     draw(e.target.value.toLowerCase());
   });
-  $("[data-pick-cancel]").onclick = function () {
-    if (onCancel) { onCancel(); return; }
-    root.innerHTML = previous;
-    bindImageFields(root);
+  $("[data-pick-cancel]", scrim).onclick = function () {
+    scrim.remove();
+    if (onCancel) onCancel();
   };
 }
 
@@ -1938,10 +1952,13 @@ BINDERS.backup = function () {
         try {
           localStorage.removeItem(LS_DATA);
           localStorage.removeItem(LS_OVERRIDE);
+          localStorage.removeItem(LS_SUBMISSIONS);
         } catch (e) {}
         DATA = null;
         loadPreviewData().then(function () {
-          mergeSubmissions();
+          /* Seeding persists an override; drop it so the storefront
+             falls back to the clean static seed pages. */
+          try { localStorage.removeItem(LS_OVERRIDE); } catch (e) {}
           toast("Preview reset to seed.");
           render("dashboard");
         }).catch(function (err) { toast(err.message, true); });

@@ -1,4 +1,4 @@
-/* Sport Uniforms 360 storefront data layer (Stage 2 integration, v19).
+/* Sport Uniforms 360 storefront data layer (Stage 2 integration, v20).
  *
  * Contract (flow-d6/admin/README.md):
  *  - If localStorage "su360.storefront.override.v1" exists (written by the
@@ -1119,5 +1119,5 @@
     }
     resolveIdbImages();
   }
-  window.SU360_DATA_LAYER = { override: !!DOC, version: 19 };
+  window.SU360_DATA_LAYER = { override: !!DOC, version: 20 };
 })();

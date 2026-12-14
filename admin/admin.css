@@ -36,7 +36,9 @@ input[type=text],input[type=password],input[type=email],input[type=number],input
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,92,173,.16)}
 .check-row{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700;cursor:pointer}
-.check-row input{width:24px;height:24px;accent-color:var(--blue);flex:0 0 auto}
+.check-row input{width:44px;height:44px;flex:0 0 44px;cursor:pointer;appearance:none;-webkit-appearance:none;border:2px solid var(--line);border-radius:12px;background:#fff;position:relative;transition:background .15s ease,border-color .15s ease}
+.check-row input:checked{background:var(--blue);border-color:var(--blue)}
+.check-row input:checked::after{content:'';position:absolute;left:15px;top:8px;width:9px;height:17px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(42deg)}
 .form-error{background:#fdecea;color:var(--danger);border:2px solid #f5c6c2;border-radius:12px;padding:10px 14px;font-weight:700;margin-bottom:14px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .form-grid .full{grid-column:1/-1}
