@@ -193,7 +193,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .media-card{display:flex;flex-direction:column}
 .media-card .m-name,.media-card .m-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-card .row-actions{margin-top:auto;flex-wrap:nowrap}
-.media-card .row-actions .btn{flex:1 1 auto}
+.media-card .row-actions .btn{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px}
+.media-card .row-actions .icon-btn{flex:0 0 auto}
 /* keyboard focus stays visible on the sidebar */
 .side-link:focus-visible{outline:2px solid #7db9ec;outline-offset:-2px}
 @media (max-width:560px){
