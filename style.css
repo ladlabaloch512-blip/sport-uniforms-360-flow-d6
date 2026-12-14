@@ -1181,3 +1181,188 @@ html{scroll-padding-top:124px}
 .fcol-support .fnav{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:start}
 .fcol-collections .fnav{column-gap:22px}
 }
+
+/* ---- v18 Stage 1 storefront improvement pass ----
+   Designer review of v17 screenshots (flow-designs/d6-shots/
+   v18-before/): hero picture read as a grey box floating in pale
+   ground; section kicker/rule/title stack read awkward; white
+   garments lost on white cards; sidebar and product buy column
+   plain; ordering right half empty on desktop; about/contact thin
+   and unfinished; no visible focus language. Fixes below keep the
+   reference section order, clean picture-only cards, Manrope,
+   blue/black/white and soft shapes. Animations are transform/
+   shadow only, content visible by default, and NEVER
+   reduced-motion gated. */
+/* page entrance: gentle rise, visible start, no opacity gate */
+body{animation:pageIn .55s cubic-bezier(.22,.8,.3,1)}
+@keyframes pageIn{from{transform:translateY(10px)}to{transform:none}}
+/* one visible focus language everywhere */
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,summary:focus-visible{
+outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+/* hero: picture becomes a designed framed panel, copy gets a
+   kicker pill and a soft blue ring accent behind it */
+.hero-slide{position:relative}
+.hero-copy{position:relative;z-index:1}
+.hero-copy::before{content:"";position:absolute;left:-70px;top:12%;
+width:300px;height:300px;border:34px solid rgba(10,92,173,.08);
+border-radius:50%;z-index:-1;animation:ringDrift 9s ease-in-out infinite alternate}
+@keyframes ringDrift{from{transform:translateY(-12px)}to{transform:translateY(16px)}}
+.hero-small{display:inline-flex;align-self:flex-start;background:#fff;
+color:var(--blue);border-radius:999px;padding:8px 16px;box-shadow:var(--sh-soft);
+margin-bottom:18px}
+.hero-img{margin:26px 26px 86px 6px;border-radius:28px;overflow:hidden;
+box-shadow:0 24px 54px rgba(10,35,60,.22);min-height:0}
+.hero-progress{position:absolute;left:14px;right:14px;bottom:5px;height:4px;
+border-radius:99px;background:rgba(10,92,173,.14);overflow:hidden}
+.hero-progress span{display:block;height:100%;width:100%;background:var(--blue);
+border-radius:99px;transform:scaleX(0);transform-origin:0 50%}
+.hero-progress span.run{animation:heroBar 4s linear forwards}
+@keyframes heroBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-controls{padding-bottom:14px}
+@media (max-width:900px){
+.hero-img{margin:18px 18px 0;border-radius:24px}
+.hero-copy::before{left:auto;right:-110px;top:auto;bottom:-40px}
+.hero-controls{padding-bottom:14px}
+}
+@media (max-width:640px){.hero-img{margin:14px 14px 0}}
+/* section heads: kicker pill, title, rule under the title */
+.sec-kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;
+color:var(--blue);border-radius:999px;padding:7px 15px;margin-bottom:14px;
+box-shadow:0 4px 14px rgba(10,35,60,.10)}
+.sec-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.ref-col-head .sec-kicker,.sport-tiles-head .sec-kicker,
+.ref-sec-head .sec-kicker{margin-bottom:14px}
+.ref-col-title h2::before,.sport-tiles-head h2::before,
+.ref-why-txt h2::before,.ref-polo-txt h2::before,
+.ref-need h2::before,.ref-reviews-head h2::before{display:none}
+.ref-col-title h2::after,.sport-tiles-head h2::after{
+content:"";display:block;width:56px;height:4px;border-radius:99px;
+background:var(--blue);margin:16px auto 0;transition:width .8s cubic-bezier(.22,.8,.3,1) .15s}
+.rv-pre .ref-col-title h2::after{width:0}
+.ground-dark .sec-kicker{background:rgba(255,255,255,.12);color:#bcd9f5}
+.ground-dark .ref-col-title h2::after{background:#fff}
+.ref-reviews-head .sec-kicker{background:rgba(255,255,255,.12);color:#bcd9f5}
+.ref-why-txt .sec-kicker,.ref-polo-txt .sec-kicker,.ref-need .sec-kicker{margin-bottom:14px}
+/* cards: lighter shadow, hairline ring so white garments hold
+   their edge on white, sheen sweep on hover (no labels, ever) */
+.ref-card{box-shadow:0 8px 24px rgba(10,35,60,.10),inset 0 0 0 1px rgba(16,40,64,.07)}
+.ref-card:hover{box-shadow:0 20px 42px rgba(10,35,60,.20),inset 0 0 0 1px rgba(10,92,173,.22)}
+.ref-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.34) 48%,transparent 62%);
+transform:translateX(-130%);transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.ref-card:hover .ref-img::after,.sport-tile:hover .sport-tile-img::after{transform:translateX(130%)}
+.sport-tile-img{position:relative}
+.sport-tile-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.30) 48%,transparent 62%);
+transform:translateX(-130%);transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.sport-tile-name{transition:color .25s ease,transform .3s cubic-bezier(.22,.8,.3,1)}
+.sport-tile:hover .sport-tile-name{color:var(--blue);transform:translateY(-2px)}
+/* collections index cards: count + arrow row in the body */
+.ref-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.ref-meta .ref-price{margin-top:0}
+.ref-arrow{display:inline-flex;align-items:center;justify-content:center;
+width:44px;height:44px;flex:0 0 auto;border-radius:50%;background:var(--blue);
+color:#fff;transition:transform .3s cubic-bezier(.22,.8,.3,1),background .25s ease}
+.ref-card:hover .ref-arrow{transform:translateX(4px);background:var(--deep)}
+.index-grid .ref-body{min-height:118px}
+/* title band: soft rings so store pages open designed, not flat */
+.title-band{position:relative;overflow:hidden}
+.title-band::before,.title-band::after{content:"";position:absolute;
+border-radius:50%;border:30px solid rgba(10,92,173,.07)}
+.title-band::before{width:280px;height:280px;left:-110px;top:-130px}
+.title-band::after{width:340px;height:340px;right:-140px;bottom:-190px}
+.title-band .wrap{position:relative;z-index:1}
+@media (max-width:640px){
+.band-title{font-size:27px}
+.crumbs{font-size:14px}
+.title-band{padding:30px 0 26px}
+}
+/* category sidebar: sticky soft panels instead of a plain list */
+@media (min-width:1021px){
+.store-side{position:sticky;top:96px}
+}
+.store-side>*{min-width:0}
+.side-block{background:var(--soft);border-radius:var(--r-panel);padding:20px;
+min-width:0;overflow:hidden}
+.side-block h3{border-bottom:0;padding-bottom:0;margin-bottom:12px;
+display:flex;align-items:center;gap:10px}
+.side-block h3::after{content:"";flex:1;height:3px;border-radius:99px;background:rgba(10,92,173,.18)}
+.side-links a:hover,.side-links a.act{background:#fff}
+.tag-chip{background:#fff}
+.uniforms-sports{background:var(--soft)}
+/* product: sticky gallery, buy column panel rhythm, chosen labels */
+@media (min-width:901px){
+.product-gallery{position:sticky;top:96px}
+}
+.opt-chosen{color:var(--blue);font-weight:700}
+.product-info .buy-row{background:var(--soft);border-radius:var(--r-panel);padding:16px}
+.product-info .btn-dark{margin-top:16px}
+.gallery-main img{transition:transform .7s cubic-bezier(.22,.8,.3,1),opacity .3s ease}
+.gallery-main:hover img{transform:scale(1.06)}
+/* ordering: steps and form side by side on desktop */
+@media (min-width:1021px){
+.ord-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.ord-grid .steps{max-width:none}
+.ord-grid .ord-form{max-width:none;margin-top:0;position:sticky;top:96px}
+}
+.step{align-items:center}
+.step .step-n{background:#fff;border-radius:16px;min-width:62px;min-height:62px;
+display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-soft)}
+/* about + contact: panels fill the page with real facts only */
+.about-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.about-panels,.contact-panels{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.about-panel{background:var(--soft);border-radius:var(--r-panel);padding:28px;
+transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
+.about-panel:hover{transform:translateY(-4px);box-shadow:var(--sh-card)}
+.about-panel h2{font:650 23px var(--head);margin:0 0 12px}
+.about-panel p{color:var(--mut);line-height:1.65;margin-bottom:16px}
+.about-panel .cust-list{margin:0}
+.about-panel .cust-list li:last-child{border-bottom:0}
+.about-panel .tag-chip{background:#fff}
+.contact{padding:52px 0 64px}
+.contact-card{background:var(--skysoft);border-radius:30px;padding:52px 28px;
+position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;width:300px;height:300px;
+border:34px solid rgba(10,92,173,.08);border-radius:50%;right:-120px;top:-140px;
+animation:ringDrift 9s ease-in-out infinite alternate}
+.contact-card>*{position:relative;z-index:1}
+.contact-panels{text-align:left;margin-top:22px}
+@media (max-width:900px){
+.about-panels,.contact-panels{grid-template-columns:1fr}
+}
+/* newsletter + need: designed panels, same sections/order */
+.ref-newsletter{background:#fff}
+.ref-newsletter .wrap{background:var(--skysoft);border-radius:30px;
+padding:56px 28px;position:relative;overflow:hidden}
+.ref-newsletter .wrap::before{content:"";position:absolute;width:320px;height:320px;
+border:36px solid rgba(10,92,173,.07);border-radius:50%;left:-130px;bottom:-180px;
+animation:ringDrift 10s ease-in-out infinite alternate}
+.ref-newsletter .wrap>*{position:relative;z-index:1}
+@media (max-width:640px){.ref-newsletter .wrap{padding:42px 18px;border-radius:24px}}
+/* buttons: one shine language on the solid primaries */
+.btn-solid,.hero-btn,.bigwa,.submit,.btn-dark,.newsletter-form button{
+position:relative;overflow:hidden}
+.btn-solid::after,.hero-btn::after,.bigwa::after,.submit::after,
+.btn-dark::after,.newsletter-form button::after{content:"";position:absolute;
+inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);
+transform:translateX(-130%);transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+.btn-solid:hover::after,.hero-btn:hover::after,.bigwa:hover::after,
+.submit:hover::after,.btn-dark:hover::after,
+.newsletter-form button:hover::after{transform:translateX(130%)}
+/* footer credit: linked, with a clear hover */
+.credit a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;
+min-height:44px;padding:0 4px;border-radius:10px;
+transition:color .25s ease,background .25s ease,transform .25s ease}
+.credit a:hover{color:#7db9ec;background:rgba(255,255,255,.07);transform:translateY(-1px)}
+/* faq + table + form polish */
+.faq details{transition:box-shadow .3s ease,transform .3s ease}
+.faq details:hover{box-shadow:var(--sh-card)}
+.faq details[open]{box-shadow:var(--sh-card)}
+.sizetable tbody tr{transition:background .2s ease}
+.sizetable tbody tr:hover{background:var(--skysoft)}
+.quoteform h3{display:flex;align-items:center;gap:10px}
+.quoteform h3::after{content:"";flex:1;height:3px;border-radius:99px;background:rgba(10,92,173,.18)}
+/* back-to-top + float polish */
+.back-top{transition:opacity .35s ease,transform .35s cubic-bezier(.22,.8,.3,1),background .25s ease}
+.back-top:hover{background:var(--blue);transform:translateY(-3px)}

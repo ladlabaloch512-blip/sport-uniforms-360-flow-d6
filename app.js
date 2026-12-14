@@ -161,6 +161,8 @@ if('IntersectionObserver' in window){
     slideEls.forEach(function(s,j){s.classList.toggle('act-slide',j===idx);});
     var ctr=document.querySelector('[data-hero-counter]');
     if(ctr)ctr.textContent=(idx+1)+' / '+slides;
+    var bar=document.querySelector('[data-hero-progress]');
+    if(bar){bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');}
   }
   function go(i){
     idx=(i+slides)%slides;
@@ -327,6 +329,10 @@ if('IntersectionObserver' in window){
         +', Colour: '+chosen('[data-colour-row]','data-colour')
         +', Quantity: '+qty+'. Please confirm the price.';
       order.href='https://wa.me/14067438678?text='+encodeURIComponent(text);
+      var cs=product.querySelector('[data-chosen-size]');
+      var cc=product.querySelector('[data-chosen-colour]');
+      if(cs)cs.textContent=chosen('[data-size-row]','data-size');
+      if(cc)cc.textContent=chosen('[data-colour-row]','data-colour');
     }
     /* Delegated option wiring: one handler on the product block, so a
        size/colour tap can never be lost to a missing per-button binding.
@@ -404,7 +410,8 @@ document.querySelectorAll('[data-expand-btn]').forEach(function(btn){
     +'.sportfeat,.sizesec,.ordering,.about,.faqsec,.contact,.footer';
   var CARD='.home-grid .ref-card,.store-grid .ref-card,.review-card,'
     +'.blog-card,.why-checks li,.trust-in p,.stepcard,.guide,.catcard,'
-    +'.recent-row,.desc-gallery img,.ref-feat-thumbs img,.thumb';
+    +'.recent-row,.desc-gallery img,.ref-feat-thumbs img,.thumb,'
+    +'.sport-tile,.about-panel,.contact-card,.side-block,.step';
   var els=[];
   document.querySelectorAll(SEL).forEach(function(el){els.push(el);});
   document.querySelectorAll(CARD).forEach(function(el,i){
@@ -458,4 +465,33 @@ document.querySelectorAll('[data-expand-btn]').forEach(function(btn){
   });
 })();
 
+/* v18 gentle picture parallax on the big feature photos (desktop
+   and tablet only, transform only, never reduced-motion gated).
+   The image is scaled slightly so the drift never shows an edge. */
+(function(){
+  var imgs=document.querySelectorAll(
+    '.ref-why-photo img,.ref-polo-photo img,.about-grid>img,.sf-photo img');
+  if(!imgs.length)return;
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    if(window.innerWidth<901){
+      imgs.forEach(function(i){i.style.transform='';});
+      return;
+    }
+    var vh=window.innerHeight||800;
+    imgs.forEach(function(img){
+      var r=img.parentElement.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)return;
+      var f=((r.top+r.height/2)-vh/2)/vh;
+      var y=Math.max(-14,Math.min(14,-f*22));
+      img.style.transform='scale(1.07) translateY('+y.toFixed(1)+'px)';
+    });
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(upd);}
+  },{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+})();
 
