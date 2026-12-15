@@ -992,13 +992,9 @@ button,input,select,textarea{font-family:var(--body)}
 .home-viewall{width:240px;max-width:100%;min-width:0}
 @media (max-width:640px){.home-viewall{width:100%}}
 /* M5 heading rule above every section heading + I1 kicker labels */
-.sec-kicker{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
 .ref-why-txt h2::before,.ref-polo-txt h2::before,.ref-need h2::before,.sport-tiles-head h2::before{content:"";display:block;width:56px;height:4px;border-radius:99px;background:var(--blue);margin:0 0 16px}
-.ref-sec-head .sec-kicker{margin-bottom:8px}
-.ref-reviews-head .sec-kicker{color:#7db9ec}
 .ref-reviews-head h2::before{content:"";display:block;width:56px;height:4px;border-radius:99px;background:#fff;margin:0 0 16px}
 .ground-dark .ref-col-title h2::before{background:#fff}
-.ground-dark .sec-kicker{color:#7db9ec}
 .ref-news-eyebrow{font:700 13px var(--body);letter-spacing:.12em}
 /* M3 tablet grid: last row centred (8 cards, 3 across, 3-3-2 centred) */
 @media (max-width:1020px) and (min-width:641px){
@@ -1032,7 +1028,6 @@ body.scrolled-deep .float-wa,body.scrolled-deep .back-top{opacity:1;pointer-even
 /* O2 shop-by-sport tiles (Snow's Apply all ruling: added section) */
 .sport-tiles{background:#fff}
 .sport-tiles-head{text-align:center;margin-bottom:26px}
-.sport-tiles-head .sec-kicker{margin-bottom:8px}
 .sport-tiles-head h2{font:700 clamp(30px,3.2vw,40px)/1.12 var(--head);margin:0}
 .sport-tiles-head h2::before{margin-left:auto;margin-right:auto}
 .sport-tile-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
@@ -1352,4 +1347,18 @@ background:var(--blue);margin:0 auto 16px}
 min-height:44px;color:var(--blue);font-weight:700;text-decoration:underline;
 text-underline-offset:4px}
 .hero-size:hover{color:var(--deep)}
+
+/* v23 D6-Home-R2-02: hero controls tappable on phone. Cause: the
+   v18 pass gave .hero-copy position:relative + z-index:1 while
+   .hero-controls stayed absolute with z-index auto, so on phone
+   (copy spans full width, bottom padding zone over the pill) the
+   copy layer swallowed every dot tap. Controls now sit above the
+   copy layer; dots/arrows keep true 44px targets. */
+.hero-controls{z-index:6;pointer-events:auto}
+.hero-dot,.hero-arrow{pointer-events:auto}
+/* the decorative counter pill was absolute inside the controls
+   pill on phone, covering the last dot(s); lift it clear above
+   the pill and let taps pass through it */
+.hero-counter{pointer-events:none}
+@media (max-width:640px){.hero-counter{top:-46px;right:6px}}
 
