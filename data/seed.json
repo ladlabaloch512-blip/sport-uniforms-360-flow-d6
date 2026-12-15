@@ -40,7 +40,7 @@
    "id": "hero-1",
    "eyebrow": "Sport Uniforms 360",
    "heading": "Custom Sports Uniforms",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Sample designs for six sports, made in your team colours.",
    "ctaLabel": "Shop Now",
    "ctaHref": "collections.html",
    "secondaryLabel": "Size Guide",
@@ -53,7 +53,7 @@
    "id": "hero-2",
    "eyebrow": "Custom Design, Logo, Size, Number",
    "heading": "Team Kits Made Your Way",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Start with a sample design, then add your logo, names and numbers.",
    "ctaLabel": "Shop Now",
    "ctaHref": "ordering.html",
    "secondaryLabel": "Size Guide",
@@ -66,7 +66,7 @@
    "id": "hero-3",
    "eyebrow": "Travelling Men's Polos",
    "heading": "Polo Shirts For Teams",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Sample polo shirts for team travel, staff and supporters.",
    "ctaLabel": "Shop Now",
    "ctaHref": "category-mens-polo-shirt.html",
    "secondaryLabel": "Size Guide",
@@ -79,7 +79,7 @@
    "id": "hero-4",
    "eyebrow": "Hoodies And Sweatshirts",
    "heading": "Customize With Your Logo",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Sample hoodies and sweatshirts in your colours, with your artwork.",
    "ctaLabel": "Shop Now",
    "ctaHref": "category-hoodie-sweatshirt.html",
    "secondaryLabel": "Size Guide",
@@ -92,7 +92,7 @@
    "id": "hero-5",
    "eyebrow": "Soccer Kits",
    "heading": "Names And Numbers",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Sample soccer kits with player names and numbers on every shirt.",
    "ctaLabel": "Shop Now",
    "ctaHref": "category-modern-soccer-kits.html",
    "secondaryLabel": "Size Guide",
@@ -105,7 +105,7 @@
    "id": "hero-6",
    "eyebrow": "Sublimated Designs",
    "heading": "Your Team Design",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Sample modern soccer jerseys, printed in your team design.",
    "ctaLabel": "Shop Now",
    "ctaHref": "category-modern-soccer-jerseys.html",
    "secondaryLabel": "Size Guide",
@@ -118,7 +118,7 @@
    "id": "hero-7",
    "eyebrow": "Custom Uniforms",
    "heading": "Artwork And Logo Placement",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Uniforms for soccer, baseball, football, basketball, softball and flag football.",
    "ctaLabel": "Shop Now",
    "ctaHref": "uniforms.html",
    "secondaryLabel": "Size Guide",
@@ -131,7 +131,7 @@
    "id": "hero-8",
    "eyebrow": "More Sample Designs",
    "heading": "Start From The Catalogue",
-   "subtext": "Your colours, team name, names and numbers. Order and confirm your quote on WhatsApp.",
+   "subtext": "Browse the sample catalogue and confirm your quote on WhatsApp.",
    "ctaLabel": "Shop Now",
    "ctaHref": "collections.html",
    "secondaryLabel": "Size Guide",
@@ -184,6 +184,16 @@
    "cardsShown": 8,
    "ground": "",
    "body": "",
+   "productIds": [
+    "product-retro-soccer-01",
+    "product-retro-soccer-03",
+    "product-retro-soccer-08",
+    "product-retro-soccer-11",
+    "product-retro-soccer-14",
+    "product-retro-soccer-16",
+    "product-retro-soccer-18",
+    "product-retro-soccer-19"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-retro-soccer.html",
    "image": "",
@@ -200,6 +210,16 @@
    "cardsShown": 8,
    "ground": "pale",
    "body": "",
+   "productIds": [
+    "product-modern-soccer-jerseys-01",
+    "product-modern-soccer-jerseys-02",
+    "product-modern-soccer-jerseys-03",
+    "product-modern-soccer-jerseys-09",
+    "product-modern-soccer-jerseys-10",
+    "product-modern-soccer-jerseys-11",
+    "product-modern-soccer-jerseys-13",
+    "product-modern-soccer-jerseys-14"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-modern-soccer-jerseys.html",
    "image": "",
@@ -216,6 +236,7 @@
    "cardsShown": 8,
    "ground": "",
    "body": "",
+   "productIds": [],
    "ctaLabel": "View All",
    "ctaHref": "category-mens-polo-shirt.html",
    "image": "",
@@ -232,6 +253,7 @@
    "cardsShown": 8,
    "ground": "pale",
    "body": "",
+   "productIds": [],
    "ctaLabel": "View All",
    "ctaHref": "category-hoodie-sweatshirt.html",
    "image": "",
@@ -248,6 +270,7 @@
    "cardsShown": 8,
    "ground": "dark",
    "body": "",
+   "productIds": [],
    "ctaLabel": "View All",
    "ctaHref": "category-tracksuit.html",
    "image": "",
@@ -280,6 +303,16 @@
    "cardsShown": 8,
    "ground": "pale",
    "body": "",
+   "productIds": [
+    "product-basketball-uniforms-01",
+    "product-basketball-uniforms-02",
+    "product-basketball-uniforms-03",
+    "product-basketball-uniforms-09",
+    "product-basketball-uniforms-10",
+    "product-basketball-uniforms-11",
+    "product-basketball-uniforms-13",
+    "product-basketball-uniforms-14"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-basketball-uniforms.html",
    "image": "",
@@ -296,6 +329,16 @@
    "cardsShown": 8,
    "ground": "",
    "body": "",
+   "productIds": [
+    "product-volleyball-uniforms-01",
+    "product-volleyball-uniforms-02",
+    "product-volleyball-uniforms-03",
+    "product-volleyball-uniforms-06",
+    "product-volleyball-uniforms-07",
+    "product-volleyball-uniforms-09",
+    "product-volleyball-uniforms-13",
+    "product-volleyball-uniforms-18"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-volleyball-uniforms.html",
    "image": "",
@@ -312,6 +355,16 @@
    "cardsShown": 8,
    "ground": "pale",
    "body": "",
+   "productIds": [
+    "product-modern-soccer-kits-01",
+    "product-modern-soccer-kits-02",
+    "product-modern-soccer-kits-03",
+    "product-modern-soccer-kits-04",
+    "product-modern-soccer-kits-05",
+    "product-modern-soccer-kits-16",
+    "product-modern-soccer-kits-17",
+    "product-modern-soccer-kits-18"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-modern-soccer-kits.html",
    "image": "",
@@ -328,6 +381,16 @@
    "cardsShown": 8,
    "ground": "",
    "body": "",
+   "productIds": [
+    "product-top-notch-jerseys-01",
+    "product-top-notch-jerseys-02",
+    "product-top-notch-jerseys-03",
+    "product-top-notch-jerseys-09",
+    "product-top-notch-jerseys-10",
+    "product-top-notch-jerseys-11",
+    "product-top-notch-jerseys-13",
+    "product-top-notch-jerseys-14"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-top-notch-jerseys.html",
    "image": "",
@@ -344,6 +407,16 @@
    "cardsShown": 8,
    "ground": "pale",
    "body": "",
+   "productIds": [
+    "product-modern-soccer-kits-21",
+    "product-modern-soccer-kits-22",
+    "product-modern-soccer-kits-23",
+    "product-modern-soccer-kits-24",
+    "product-modern-soccer-kits-25",
+    "product-modern-soccer-kits-36",
+    "product-modern-soccer-kits-37",
+    "product-modern-soccer-kits-38"
+   ],
    "ctaLabel": "View All",
    "ctaHref": "category-modern-soccer-kits.html",
    "image": "",
@@ -362,7 +435,7 @@
    "body": "Knee-high socks with grip detail\nSample product. Price confirmed on WhatsApp.\nSample specifications: knee-high team socks in your colours, with grip detail on the sole. Add your team name or artwork, and confirm sizes and quantities in chat.",
    "ctaLabel": "Check Available Colours & Sizes",
    "ctaHref": "product-soccer-grip-socks.html",
-   "image": "img/home-v3/grip-socks-main-v16.jpg",
+   "image": "img/home-v3/grip-socks-main-v22.jpg",
    "visible": true,
    "sort": 14
   },
@@ -8859,7 +8932,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/modern-kits-a-16.jpg"
+    "img/home-v3/modern-kits-a-16-v22.jpg"
    ],
    "featured": false,
    "sort": 16,
@@ -8915,7 +8988,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/modern-kits-a-17.jpg"
+    "img/home-v3/modern-kits-a-17-v22.jpg"
    ],
    "featured": false,
    "sort": 17,
@@ -8971,7 +9044,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/modern-kits-a-18.jpg"
+    "img/home-v3/modern-kits-a-18-v22.jpg"
    ],
    "featured": false,
    "sort": 18,
@@ -9979,7 +10052,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/modern-kits-b-16.jpg"
+    "img/home-v3/modern-kits-b-16-v22.jpg"
    ],
    "featured": false,
    "sort": 36,
@@ -10035,7 +10108,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/modern-kits-b-17.jpg"
+    "img/home-v3/modern-kits-b-17-v22.jpg"
    ],
    "featured": false,
    "sort": 37,
@@ -10091,7 +10164,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/modern-kits-b-18.jpg"
+    "img/home-v3/modern-kits-b-18-v22.jpg"
    ],
    "featured": false,
    "sort": 38,
@@ -12499,7 +12572,7 @@
     "Price confirmed in chat on WhatsApp"
    ],
    "images": [
-    "img/home-v3/grip-socks-main-v16.jpg",
+    "img/home-v3/grip-socks-main-v22.jpg",
     "img/home-v3/grip-socks-thumb-1.jpg",
     "img/home-v3/grip-socks-thumb-2.jpg",
     "img/home-v3/grip-socks-thumb-3.jpg"
@@ -12730,7 +12803,7 @@
   "about": {
    "heading": "About Sport Uniforms 360",
    "body": "Sport Uniforms 360 makes custom sports uniforms. The range covers six sports: Soccer, Baseball, Football, Basketball, Softball and Flag Football.\n\nEvery kit starts with your choices: your team colours, your team name, player names and numbers, sizes for every player, and your artwork placed where you want it. Send the request on WhatsApp and get a quote in chat.",
-   "image": "img/football-wide.jpg",
+   "image": "img/soccer.jpg",
    "ctaLabel": "Start with the quote form",
    "ctaHref": "ordering.html"
   },
@@ -13208,6 +13281,13 @@
    "source": "seed"
   },
   {
+   "id": "media-0a9e1f713a",
+   "path": "img/home-v3/grip-socks-main-v22.jpg",
+   "name": "grip-socks-main-v22.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
    "id": "media-5f77e696c7",
    "path": "img/home-v3/grip-socks-main.jpg",
    "name": "grip-socks-main.jpg",
@@ -13677,6 +13757,13 @@
    "source": "seed"
   },
   {
+   "id": "media-93bee3a6e5",
+   "path": "img/home-v3/modern-kits-a-16-v22.jpg",
+   "name": "modern-kits-a-16-v22.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
    "id": "media-f621183483",
    "path": "img/home-v3/modern-kits-a-16.jpg",
    "name": "modern-kits-a-16.jpg",
@@ -13684,9 +13771,23 @@
    "source": "seed"
   },
   {
+   "id": "media-0fb4d0abb0",
+   "path": "img/home-v3/modern-kits-a-17-v22.jpg",
+   "name": "modern-kits-a-17-v22.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
    "id": "media-2b1628e74f",
    "path": "img/home-v3/modern-kits-a-17.jpg",
    "name": "modern-kits-a-17.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
+   "id": "media-0c733d0f79",
+   "path": "img/home-v3/modern-kits-a-18-v22.jpg",
+   "name": "modern-kits-a-18-v22.jpg",
    "alt": "",
    "source": "seed"
   },
@@ -13817,6 +13918,13 @@
    "source": "seed"
   },
   {
+   "id": "media-00d27c14cd",
+   "path": "img/home-v3/modern-kits-b-16-v22.jpg",
+   "name": "modern-kits-b-16-v22.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
    "id": "media-ff82265dee",
    "path": "img/home-v3/modern-kits-b-16.jpg",
    "name": "modern-kits-b-16.jpg",
@@ -13824,9 +13932,23 @@
    "source": "seed"
   },
   {
+   "id": "media-80da50555f",
+   "path": "img/home-v3/modern-kits-b-17-v22.jpg",
+   "name": "modern-kits-b-17-v22.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
    "id": "media-ff641fd715",
    "path": "img/home-v3/modern-kits-b-17.jpg",
    "name": "modern-kits-b-17.jpg",
+   "alt": "",
+   "source": "seed"
+  },
+  {
+   "id": "media-35bee45d9b",
+   "path": "img/home-v3/modern-kits-b-18-v22.jpg",
+   "name": "modern-kits-b-18-v22.jpg",
    "alt": "",
    "source": "seed"
   },

@@ -156,13 +156,44 @@ if('IntersectionObserver' in window){
   var dots=[].slice.call(document.querySelectorAll('[data-hero-dot]'));
   var idx=0,timer=null,hoverHold=false,focusHold=false;
   var DELAY=4000;
+  /* v22 D6-Home-R2-01: the progress bar is driven by the real
+     advance deadline. schedule(ms) restarts it over exactly ms
+     (tap/swipe/dot delays included); hover/focus/hidden holds
+     freeze it where it is instead of letting it run on. */
+  var bar=document.querySelector('[data-hero-progress]');
+  var barDur=DELAY,barStart=0,barFrozen=0,barRaf=null;
+  function barHeld(){return hoverHold||focusHold||document.hidden;}
+  function barPaint(){
+    barRaf=null;
+    if(!bar)return;
+    var elapsed=barFrozen+(barHeld()?0:Date.now()-barStart);
+    var f=Math.min(1,Math.max(0,elapsed/barDur));
+    bar.style.transform='scaleX('+f+')';
+    if(f<1)barRaf=requestAnimationFrame(barPaint);
+  }
+  function barKick(){
+    if(bar&&!barRaf)barRaf=requestAnimationFrame(barPaint);
+  }
+  function barReset(ms){
+    barDur=ms;barFrozen=0;barStart=Date.now();
+    if(bar)bar.style.transform='scaleX(0)';
+    barKick();
+  }
+  function barFreeze(){
+    if(!barHeld())return;
+    barFrozen=Math.min(barDur,barFrozen+(Date.now()-barStart));
+    barStart=Date.now();
+    barKick();
+  }
+  function barResume(){
+    barStart=Date.now();
+    barKick();
+  }
   function mark(){
     dots.forEach(function(d,j){d.classList.toggle('act',j===idx);});
     slideEls.forEach(function(s,j){s.classList.toggle('act-slide',j===idx);});
     var ctr=document.querySelector('[data-hero-counter]');
     if(ctr)ctr.textContent=(idx+1)+' / '+slides;
-    var bar=document.querySelector('[data-hero-progress]');
-    if(bar){bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');}
   }
   function go(i){
     idx=(i+slides)%slides;
@@ -172,10 +203,11 @@ if('IntersectionObserver' in window){
   function schedule(ms){
     clearTimeout(timer);
     timer=setTimeout(tick,ms||DELAY);
+    barReset(ms||DELAY);
   }
   function tick(){
-    if(!document.hidden&&!hoverHold&&!focusHold){go(idx+1);}
-    schedule(DELAY);
+    if(!barHeld()){go(idx+1);schedule(DELAY);}
+    else{timer=setTimeout(tick,600);}
   }
   function interact(){schedule(6500);}
   var prev=document.querySelector('[data-hero-prev]');
@@ -198,7 +230,7 @@ if('IntersectionObserver' in window){
   var hero=track.closest('.ref-hero');
   if(hero&&window.matchMedia&&
      window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    hero.addEventListener('mouseenter',function(){hoverHold=true;});
+    hero.addEventListener('mouseenter',function(){hoverHold=true;barFreeze();});
     hero.addEventListener('mouseleave',function(){
       hoverHold=false;schedule(2500);});
   }
@@ -206,12 +238,14 @@ if('IntersectionObserver' in window){
     hero.addEventListener('focusin',function(ev){
       try{focusHold=!!(ev.target&&ev.target.matches&&
         ev.target.matches(':focus-visible'));}catch(e){focusHold=false;}
+      if(focusHold)barFreeze();
     });
     hero.addEventListener('focusout',function(){
       focusHold=false;schedule(3500);});
   }
   document.addEventListener('visibilitychange',function(){
-    if(!document.hidden){schedule(1800);}
+    if(document.hidden){barFreeze();}
+    else{schedule(1800);}
   });
   mark();
   schedule(DELAY);

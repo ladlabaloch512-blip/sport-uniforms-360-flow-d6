@@ -298,10 +298,13 @@ function showLogin(message) {
   $("#loginNote").textContent = isApi
     ? "Production admin. Changes save to the store database."
     : "Preview admin. Edits are stored in this browser only and are not live on the store.";
+  var err = $("#loginError");
   if (message) {
-    var err = $("#loginError");
     err.textContent = message;
     err.hidden = false;
+  } else {
+    err.textContent = "";
+    err.hidden = true;
   }
 }
 function showApp() {
@@ -553,7 +556,8 @@ var MODULES = {
     fields: [
       { key: "type", label: "Section Type", type: "select",
         options: ["collection", "sportTiles", "trust", "why", "featured", "promo", "reviews", "newsletter", "blog", "need"] },
-      { key: "kicker", label: "Kicker (small line)", type: "text" },
+      { key: "kicker", label: "Kicker (kept in data, not shown on storefront)", type: "text" },
+      { key: "productIds", label: "Home Grid Product IDs (comma list, collection sections)", type: "csv" },
       { key: "heading", label: "Heading", type: "text" },
       { key: "categorySlug", label: "Category (collection sections)", type: "category" },
       { key: "start", label: "Start At Product Number", type: "number" },
@@ -566,7 +570,7 @@ var MODULES = {
       { key: "visible", label: "Visible on store", type: "checkbox" }
     ],
     blank: function () {
-      return { id: uid("section"), type: "collection", kicker: "Collection",
+      return { id: uid("section"), type: "collection", kicker: "", productIds: [],
         heading: "", categorySlug: "", start: 0, cardsShown: 8, ground: "",
         body: "", ctaLabel: "View All", ctaHref: "", image: "", visible: true };
     }
@@ -985,7 +989,7 @@ function openMediaPicker(onPick, onCancel) {
 }
 
 /* ---------- products ---------- */
-var productView = { q: "", category: "", status: "", shown: 60, selected: {} };
+var productView = { q: "", category: "", status: "", page: 1, perPage: 30, selected: {} };
 function filteredProducts() {
   var catOrder = {};
   sortedItems("categories").forEach(function (c, i) { catOrder[c.slug] = i; });
@@ -1007,6 +1011,11 @@ function categoryTitle(slug) {
 }
 RENDERERS.products = function () {
   var items = filteredProducts();
+  var pages = Math.max(1, Math.ceil(items.length / productView.perPage));
+  if (productView.page > pages) productView.page = pages;
+  if (productView.page < 1) productView.page = 1;
+  var pageStart = (productView.page - 1) * productView.perPage;
+  var pageEnd = Math.min(items.length, pageStart + productView.perPage);
   var selectedCount = Object.keys(productView.selected).length;
   var html = pageHead("Products",
     DATA.products.length + " sample designs. Picture-only clean cards on the store; " +
@@ -1038,7 +1047,7 @@ RENDERERS.products = function () {
       "Try a different search or filter, or add a new product.</div>";
     return html;
   }
-  html += '<div class="row-list">' + items.slice(0, productView.shown).map(function (p) {
+  html += '<div class="row-list">' + items.slice(pageStart, pageEnd).map(function (p) {
     var price = DATA.settings.priceDisplay && p.price != null
       ? " - $" + p.price : "";
     return '<div class="row-card">' +
@@ -1060,18 +1069,21 @@ RENDERERS.products = function () {
       '<button type="button" class="icon-btn danger" data-delete-product="' + esc(p.id) + '" aria-label="Delete">&#10005;</button>' +
       "</div></div>";
   }).join("") + "</div>";
-  html += '<p class="more-row">Showing ' + Math.min(productView.shown, items.length) +
-    " of " + items.length + " products" +
-    (items.length > productView.shown
-      ? ' <button type="button" class="btn btn-dark" data-show-more>Show More</button>' : "") +
-    "</p>";
+  html += '<nav class="pager" aria-label="Product pages">' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-page-prev' +
+    (productView.page <= 1 ? " disabled" : "") + ">Previous</button>" +
+    "<span>Page " + productView.page + " of " + pages + " - showing " +
+    (items.length ? pageStart + 1 : 0) + "-" + pageEnd + " of " +
+    items.length + " products</span>" +
+    '<button type="button" class="btn btn-ghost btn-sm" data-page-next' +
+    (productView.page >= pages ? " disabled" : "") + ">Next</button></nav>";
   return html;
 };
 BINDERS.products = function () {
   var search = $("#prodSearch");
   search.addEventListener("input", function () {
     productView.q = search.value.toLowerCase();
-    productView.shown = 60;
+    productView.page = 1;
     var pos = search.selectionStart;
     render("products");
     var again = $("#prodSearch");
@@ -1079,10 +1091,10 @@ BINDERS.products = function () {
     try { again.setSelectionRange(pos, pos); } catch (e) {}
   });
   $("#prodCategory").onchange = function (e) {
-    productView.category = e.target.value; productView.shown = 60; render("products");
+    productView.category = e.target.value; productView.page = 1; render("products");
   };
   $("#prodStatus").onchange = function (e) {
-    productView.status = e.target.value; productView.shown = 60; render("products");
+    productView.status = e.target.value; productView.page = 1; render("products");
   };
   $("[data-add-product]").onclick = function () { openProductEditor(null); };
   $$("[data-edit-product]").forEach(function (b) {
@@ -1134,8 +1146,14 @@ BINDERS.products = function () {
       render("products");
     };
   });
-  var more = $("[data-show-more]");
-  if (more) more.onclick = function () { productView.shown += 60; render("products"); };
+  var prevPage = $("[data-page-prev]");
+  if (prevPage) prevPage.onclick = function () {
+    if (productView.page > 1) { productView.page -= 1; render("products"); }
+  };
+  var nextPage = $("[data-page-next]");
+  if (nextPage) nextPage.onclick = function () {
+    productView.page += 1; render("products");
+  };
   var apply = $("[data-bulk-apply]");
   if (apply) apply.onclick = function () {
     var status = $("#bulkStatus").value;
@@ -1994,6 +2012,12 @@ function init() {
     var f = e.target.elements;
     var err = $("#loginError");
     err.hidden = true;
+    if (!f.username.value.trim() || !f.password.value) {
+      err.textContent = "Enter your username and password.";
+      err.hidden = false;
+      (f.username.value.trim() ? f.password : f.username).focus();
+      return;
+    }
     $("#loginBtn").disabled = true;
     doLogin(f.username.value.trim(), f.password.value).then(function () {
       $("#loginBtn").disabled = false;

@@ -15,7 +15,7 @@
  *    (window.SU360_PRODUCTION = { apiBase: "backend/api.php" } set by an
  *    inline script before this file) they POST to
  *    api.php?action=quote / ?action=newsletter instead.
- *  - Production content (v21): with SU360_PRODUCTION set, every page load
+ *  - Production content (v22): with SU360_PRODUCTION set, every page load
  *    also fetches GET api.php?action=store in the background and caches
  *    the public document as the override above. The current page never
  *    re-renders mid-load (the static HTML / previous cache stays fully
@@ -339,13 +339,13 @@
         esc(s.heading) + '</h2><p class="hero-sub">' + esc(s.subtext) +
         '</p><p class="hero-actions"><a class="hero-btn" href="' +
         esc(s.ctaHref || "collections.html") + '">' +
-        esc(s.ctaLabel || "Shop Now") + "</a>" +
+        esc(s.ctaLabel || "Shop Now") + "</a></p>" +
         (s.secondaryLabel
-          ? '<a class="hero-size" href="' +
+          ? '<p class="hero-size-row"><a class="hero-size" href="' +
             esc(s.secondaryHref || "size-guide.html") + '">' +
-            esc(s.secondaryLabel) + "</a>"
+            esc(s.secondaryLabel) + "</a></p>"
           : "") +
-        '</p></div><div class="hero-img"><img ' +
+        '</div><div class="hero-img"><img ' +
         imgAttrs(s.image, "Sample custom team garments in blue, black and white",
           i !== 0) + "></div></article>";
     }).join("");
@@ -428,7 +428,16 @@
         ? gridProducts(sec.categorySlug) : [];
       var start = parseInt(sec.start, 10) || 0;
       var shown = parseInt(sec.cardsShown, 10) || 8;
-      grid.innerHTML = prods.slice(start, start + shown).map(cardHtml).join("");
+      var picked = null;
+      if (Array.isArray(sec.productIds) && sec.productIds.length) {
+        var byId = {};
+        prods.forEach(function (pr) { byId[pr.id] = pr; });
+        picked = sec.productIds.map(function (id) { return byId[id]; })
+          .filter(Boolean);
+        if (!picked.length) picked = null;
+      }
+      grid.innerHTML = (picked || prods.slice(start, start + shown))
+        .slice(0, shown).map(cardHtml).join("");
       var viewAll = $("[data-viewall]", el);
       if (viewAll && cat) {
         viewAll.setAttribute("href", categoryHref(cat));
@@ -553,8 +562,7 @@
       el.className = "ref-collection" +
         (sec.ground ? " ground-" + sec.ground : "");
       el.innerHTML = '<div class="wrap"><div class="ref-col-head">' +
-        '<p class="sec-kicker" data-sec-kicker>' + esc(sec.kicker || "Collection") +
-        '</p><div class="ref-col-title"><h2 data-sec-heading>' +
+        '<div class="ref-col-title"><h2 data-sec-heading>' +
         esc(sec.heading) + '</h2></div></div><div class="home-grid" ' +
         'data-sec-grid></div><p class="viewall-row">' +
         '<a class="btn-solid home-viewall" data-sec-cta data-viewall href="#">' +
@@ -562,7 +570,6 @@
     } else {
       el.className = "ref-need";
       el.innerHTML = '<div class="wrap ref-need-in"><div>' +
-        '<p class="sec-kicker" data-sec-kicker>' + esc(sec.kicker) + "</p>" +
         '<h2 data-sec-heading>' + esc(sec.heading) + "</h2>" +
         '<p data-sec-body>' + esc(sec.body) + "</p></div>" +
         (sec.ctaLabel
