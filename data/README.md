@@ -17,7 +17,9 @@ sample content and carry `sample: true`. `settings.priceDisplay` is `false`
 
 - `meta` - version, brand, provenance, facts note
 - `settings` - brandName, tagline, whatsappDisplay / whatsappNumber /
-  whatsappLink, email, socials {facebook, instagram, tiktok, youtube},
+  whatsappLink (one WhatsApp field in admin since v25: the display
+  number is the source of truth, digits and link are derived from
+  it), email, socials {facebook, instagram, tiktok, youtube},
   logo, logoWhite, announcement {enabled, text, subtext, link},
   seo {title, description}, priceDisplay, currency, priceNote
 - `heroSlides[]` - id, eyebrow, heading, subtext, ctaLabel, ctaHref,
