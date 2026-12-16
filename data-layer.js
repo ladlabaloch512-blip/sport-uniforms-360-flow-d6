@@ -71,6 +71,22 @@
   window.SU360_WA_LINK = S.whatsappLink ||
     (S.whatsappNumber ? "https://wa.me/" + String(S.whatsappNumber).replace(/\D/g, "")
                       : DEFAULT_WA);
+  /* Visible number follows Settings: if the display text's digits no
+     longer match the WhatsApp number (admin changed the number only),
+     derive the display from the number so no stale label survives. */
+  function formatPhone(digits) {
+    var d = String(digits || "").replace(/\D/g, "");
+    if (d.length === 11 && d.charAt(0) === "1") {
+      return "+1 (" + d.slice(1, 4) + ") " + d.slice(4, 7) + "-" + d.slice(7);
+    }
+    return d ? "+" + d : DEFAULT_PHONE;
+  }
+  function waDisplay() {
+    var num = String(S.whatsappNumber || "").replace(/\D/g, "");
+    var disp = S.whatsappDisplay || "";
+    if (num && disp.replace(/\D/g, "") !== num) return formatPhone(num);
+    return disp || (num ? formatPhone(num) : DEFAULT_PHONE);
+  }
 
   /* ---------- images (incl. idb: refs) ---------- */
   var idbPending = [];
@@ -220,7 +236,7 @@
   /* ---------- settings: WhatsApp, announcement, SEO, logo, footer --- */
   function applySettings() {
     var wa = window.SU360_WA_LINK;
-    var display = S.whatsappDisplay || DEFAULT_PHONE;
+    var display = waDisplay();
     $$("a[href]").forEach(function (a) {
       var href = a.getAttribute("href") || "";
       if (href.indexOf("https://wa.me/") === 0) {
@@ -228,21 +244,16 @@
         a.setAttribute("href", wa + (q !== -1 ? href.slice(q) : ""));
       }
     });
-    if (display !== DEFAULT_PHONE) {
-      $$("a, p, span, h1, h2, li, .faq-body p").forEach(function (el) {
-        if (el.children.length === 0 &&
-            el.textContent.indexOf(DEFAULT_PHONE) !== -1) {
-          el.textContent = el.textContent.split(DEFAULT_PHONE).join(display);
-        }
-      });
-    }
     var ann = S.announcement || {};
     var topbar = $("[data-announcement]");
     if (topbar) {
       topbar.hidden = ann.enabled === false;
       var link = $("[data-ann-link]", topbar);
       if (link && ann.text) link.textContent = ann.text;
-      if (link && ann.link) link.setAttribute("href", ann.link);
+      if (link && ann.link) {
+        link.setAttribute("href",
+          ann.link.indexOf("https://wa.me/") === 0 ? wa : ann.link);
+      }
       var sub = $("[data-ann-sub]", topbar);
       if (sub && ann.subtext != null) sub.textContent = ann.subtext;
     }
@@ -312,6 +323,39 @@
       });
       socialBox.innerHTML = links.join("");
       socialBox.hidden = !links.length;
+    }
+    /* Every visible WhatsApp number follows Settings (v24 bug fix).
+       Sweep ALL text nodes, not just leaf elements: Chat buttons and
+       the footer number sit beside an SVG icon, so the old leaf-only
+       pass skipped them. Runs last in applySettings so announcement /
+       footer / page copy written above (which may still carry the old
+       seeded number) is corrected too. Attributes that show the
+       number (aria-label, title, meta description) follow as well. */
+    if (display !== DEFAULT_PHONE) {
+      var walker = document.createTreeWalker(
+        document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.indexOf(DEFAULT_PHONE) !== -1) {
+          node.nodeValue = node.nodeValue.split(DEFAULT_PHONE).join(display);
+        }
+      }
+      $$("[aria-label], [title]").forEach(function (el) {
+        ["aria-label", "title"].forEach(function (attr) {
+          var v = el.getAttribute(attr);
+          if (v && v.indexOf(DEFAULT_PHONE) !== -1) {
+            el.setAttribute(attr, v.split(DEFAULT_PHONE).join(display));
+          }
+        });
+      });
+      var metaDesc = $('meta[name="description"]');
+      if (metaDesc) {
+        var mc = metaDesc.getAttribute("content") || "";
+        if (mc.indexOf(DEFAULT_PHONE) !== -1) {
+          metaDesc.setAttribute("content",
+            mc.split(DEFAULT_PHONE).join(display));
+        }
+      }
     }
     /* Media alt text from the library applies to matching pictures. */
     var altByPath = {};
@@ -1151,5 +1195,5 @@
     }
     resolveIdbImages();
   }
-  window.SU360_DATA_LAYER = { override: !!DOC, version: 21 };
+  window.SU360_DATA_LAYER = { override: !!DOC, version: 24 };
 })();

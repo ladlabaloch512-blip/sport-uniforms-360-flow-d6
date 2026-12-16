@@ -247,7 +247,11 @@ function apiSave() {
 }
 function mergeSubmissions() {
   /* Storefront integration pushes quote / newsletter submissions to
-     su360.submissions.v1 in preview mode. Merge anything new. */
+     su360.submissions.v1 in preview mode. Merge anything new, then
+     CONSUME the store: entries left behind re-merged on every admin
+     load, resurrecting quotes/subscribers the admin had deleted
+     (v24 bug fix). Only entries read in this pass are consumed, so a
+     submission arriving mid-merge in another tab survives. */
   try {
     var raw = localStorage.getItem(LS_SUBMISSIONS);
     if (!raw) return;
@@ -264,7 +268,52 @@ function mergeSubmissions() {
       }
     });
     if (changed) persist();
+    var seenQ = (subs.quotes || []).map(function (q) { return q.id; });
+    var seenN = (subs.newsletter || []).map(function (n) { return n.email; });
+    var now = JSON.parse(localStorage.getItem(LS_SUBMISSIONS) || "{}");
+    var leftQ = (now.quotes || []).filter(function (q) {
+      return seenQ.indexOf(q.id) === -1;
+    });
+    var leftN = (now.newsletter || []).filter(function (n) {
+      return seenN.indexOf(n.email) === -1;
+    });
+    if (leftQ.length || leftN.length) {
+      localStorage.setItem(LS_SUBMISSIONS,
+        JSON.stringify({ quotes: leftQ, newsletter: leftN }));
+    } else {
+      localStorage.removeItem(LS_SUBMISSIONS);
+    }
   } catch (e) { /* malformed submissions store: ignore */ }
+}
+function purgeSubmission(kind, key) {
+  /* Belt and braces on delete: drop any matching entry still sitting
+     in the preview submissions store so it can never re-merge. */
+  try {
+    var subs = JSON.parse(localStorage.getItem(LS_SUBMISSIONS) || "{}");
+    if (kind === "quotes") {
+      subs.quotes = (subs.quotes || []).filter(function (q) {
+        return q.id !== key;
+      });
+    } else {
+      subs.newsletter = (subs.newsletter || []).filter(function (n) {
+        return (n.id || n.email) !== key && n.email !== key;
+      });
+    }
+    if ((subs.quotes || []).length || (subs.newsletter || []).length) {
+      localStorage.setItem(LS_SUBMISSIONS, JSON.stringify(subs));
+    } else {
+      localStorage.removeItem(LS_SUBMISSIONS);
+    }
+  } catch (e) { /* ignore */ }
+}
+function apiDeleteItem(collection, id) {
+  /* Production: delete server-side immediately instead of relying on
+     the debounced whole-document save, so a reload cannot resurrect
+     the item and a stale save cannot re-add it. */
+  if (CFG.mode !== "api" || !id) return;
+  apiFetch("collection&name=" + encodeURIComponent(collection) +
+    "&id=" + encodeURIComponent(id), { method: "DELETE" })
+    .catch(function () { /* whole-document save still carries it */ });
 }
 function loadPreviewData() {
   var raw = null;
@@ -1390,9 +1439,12 @@ BINDERS.quotes = function () {
       confirmDialog("Delete this quote request?", "This cannot be undone.", "Delete")
         .then(function (yes) {
           if (!yes) return;
+          var qid = b.getAttribute("data-quote-delete");
           DATA.quotes = DATA.quotes.filter(function (x) {
-            return x.id !== b.getAttribute("data-quote-delete");
+            return x.id !== qid;
           });
+          purgeSubmission("quotes", qid);
+          apiDeleteItem("quotes", qid);
           persist("Deleted quote request", "");
           toast("Quote deleted.");
           render("quotes");
@@ -1430,9 +1482,15 @@ BINDERS.newsletter = function () {
       confirmDialog("Remove this subscriber?", "This cannot be undone.", "Remove")
         .then(function (yes) {
           if (!yes) return;
+          var gone = DATA.newsletterSubscribers.filter(function (n) {
+            return (n.id || n.email) === key;
+          })[0];
           DATA.newsletterSubscribers = DATA.newsletterSubscribers.filter(function (n) {
             return (n.id || n.email) !== key;
           });
+          purgeSubmission("newsletter", key);
+          if (gone && gone.email) purgeSubmission("newsletter", gone.email);
+          apiDeleteItem("newsletterSubscribers", gone && gone.id);
           persist("Removed subscriber", key);
           toast("Subscriber removed.");
           render("newsletter");
