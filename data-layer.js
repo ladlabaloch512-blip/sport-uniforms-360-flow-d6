@@ -68,12 +68,19 @@
     if (raw) DOC = JSON.parse(raw);
   } catch (e) { DOC = null; }
   var S = (DOC && DOC.settings) || {};
-  window.SU360_WA_LINK = S.whatsappLink ||
-    (S.whatsappNumber ? "https://wa.me/" + String(S.whatsappNumber).replace(/\D/g, "")
-                      : DEFAULT_WA);
-  /* Visible number follows Settings: if the display text's digits no
-     longer match the WhatsApp number (admin changed the number only),
-     derive the display from the number so no stale label survives. */
+  /* WhatsApp number: ONE field in Settings (v25). The display number
+     is the single source of truth and the wa.me digits are derived
+     from it, so editing that one field can never silently do
+     nothing. whatsappNumber / whatsappLink stay in the saved data
+     for back-compat, but a stale pair (display edited alone in an
+     older save, or an old production row) loses to the display.
+     An empty/invalid display (under 7 or over 15 digits) falls back
+     to the saved digits, then the seeded default, so wa.me links
+     are never broken. */
+  function waDigits(v) {
+    var d = String(v == null ? "" : v).replace(/\D/g, "");
+    return (d.length >= 7 && d.length <= 15) ? d : "";
+  }
   function formatPhone(digits) {
     var d = String(digits || "").replace(/\D/g, "");
     if (d.length === 11 && d.charAt(0) === "1") {
@@ -81,11 +88,13 @@
     }
     return d ? "+" + d : DEFAULT_PHONE;
   }
+  var WA_NUM = waDigits(S.whatsappDisplay) || waDigits(S.whatsappNumber) ||
+    waDigits(String(S.whatsappLink || "").replace(/^https:\/\/wa\.me\//, ""));
+  window.SU360_WA_LINK = WA_NUM ? "https://wa.me/" + WA_NUM : DEFAULT_WA;
   function waDisplay() {
-    var num = String(S.whatsappNumber || "").replace(/\D/g, "");
-    var disp = S.whatsappDisplay || "";
-    if (num && disp.replace(/\D/g, "") !== num) return formatPhone(num);
-    return disp || (num ? formatPhone(num) : DEFAULT_PHONE);
+    var disp = String(S.whatsappDisplay || "").trim();
+    if (disp && waDigits(disp)) return disp;
+    return WA_NUM ? formatPhone(WA_NUM) : DEFAULT_PHONE;
   }
 
   /* ---------- images (incl. idb: refs) ---------- */

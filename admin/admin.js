@@ -1704,9 +1704,10 @@ RENDERERS.settings = function () {
     text("White Logo Path (footer)", "logoWhite", s.logoWhite) +
     "</div></form>" +
     '<form class="card" id="contactForm"><h2>Contact + Socials</h2><div class="form-grid">' +
-    text("WhatsApp Display Number", "whatsappDisplay", s.whatsappDisplay) +
-    text("WhatsApp Number (digits only)", "whatsappNumber", s.whatsappNumber,
-      "Used to build the wa.me link, e.g. 14067438678") +
+    text("WhatsApp Number", "whatsappDisplay",
+      s.whatsappDisplay || s.whatsappNumber,
+      "Shown on the store, with country code, e.g. +1 (406) 743-8678. " +
+      "The wa.me link is built from this number automatically.") +
     text("Email", "email", s.email, "Leave empty until the client confirms an email.") +
     text("Facebook URL", "facebook", s.socials.facebook) +
     text("Instagram URL", "instagram", s.socials.instagram) +
@@ -1737,15 +1738,29 @@ RENDERERS.settings = function () {
 BINDERS.settings = function () {
   $("#saveSettings").onclick = function () {
     var s = DATA.settings;
+    /* WhatsApp is ONE field (v25): the display number drives the
+       wa.me digits, so a one-field edit always takes effect. An
+       empty or invalid number (under 7 or over 15 digits) stops the
+       save with a clear message and changes nothing, so the store
+       never ends up with a broken wa.me link. */
+    var waInput = $("#contactForm").elements.whatsappDisplay;
+    var waDisplay = waInput.value.trim();
+    var waDigits = waDisplay.replace(/\D/g, "");
+    if (waDigits.length < 7 || waDigits.length > 15) {
+      toast("WhatsApp number needs 7 to 15 digits including the " +
+        "country code, e.g. +1 (406) 743-8678. Nothing was saved.", true);
+      waInput.focus();
+      return;
+    }
     var a = $("#settingsForm").elements;
     s.brandName = a.brandName.value.trim();
     s.tagline = a.tagline.value.trim();
     s.logo = a.logo.value.trim();
     s.logoWhite = a.logoWhite.value.trim();
     var c = $("#contactForm").elements;
-    s.whatsappDisplay = c.whatsappDisplay.value.trim();
-    s.whatsappNumber = c.whatsappNumber.value.replace(/\D/g, "");
-    s.whatsappLink = "https://wa.me/" + s.whatsappNumber;
+    s.whatsappDisplay = waDisplay;
+    s.whatsappNumber = waDigits;
+    s.whatsappLink = "https://wa.me/" + waDigits;
     s.email = c.email.value.trim();
     ["facebook", "instagram", "tiktok", "youtube"].forEach(function (k) {
       s.socials[k] = c[k].value.trim();
