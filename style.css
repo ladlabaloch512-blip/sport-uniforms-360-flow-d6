@@ -1362,3 +1362,91 @@ text-underline-offset:4px}
 .hero-counter{pointer-events:none}
 @media (max-width:640px){.hero-counter{top:-46px;right:6px}}
 
+/* ---- v28 Snow phone-check fixes (2026-12-18) ----
+   1 hero mobile clean, 2 reviews single sliding row, 3 footer ends
+   clean, 4 floating stack + bottom fade, 5 no number in WA buttons
+   (markup + data layer). Never reduced-motion gated. */
+/* 1: phone hero has NO dots, dash lines, counter or progress bar;
+   autoplay and swipe carry it, copy padding no longer reserves the
+   old controls pill zone so Shop Now + Size Guide sit fully clear */
+@media (max-width:640px){
+.hero-controls{display:none}
+.hero-copy{padding-bottom:30px}
+}
+/* 2: reviews one single row, continuous slide with edge fade,
+   unlimited loop (JS clones the set, -50% is seamless). No-JS
+   fallback is a plain horizontal scroll row, all cards visible. */
+.ref-reviews-main{min-width:0;overflow:hidden;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);
+mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+.home-review-grid{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;
+scrollbar-width:none}
+.home-review-grid::-webkit-scrollbar{display:none}
+.home-review-grid .review-card{flex:0 0 340px;max-width:340px}
+.home-review-grid.reviews-sliding{width:max-content;overflow:visible;
+animation:reviewsSlide 40s linear infinite;will-change:transform}
+.home-review-grid.reviews-held{animation-play-state:paused}
+@keyframes reviewsSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:640px){
+.home-review-grid .review-card{flex-basis:min(82vw,320px);max-width:min(82vw,320px)}
+.home-review-grid .review-card:nth-child(n+4){display:block}
+.ref-reviews-main{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+}
+/* 3: footer ends clean with the credit, no empty black space below
+   (the old 96px phone bottom padding existed for floating buttons;
+   they now fade out at the bottom instead) */
+.footer{padding-bottom:0}
+@media (max-width:640px){
+.foot-base{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+/* 4: floating stack, back-to-top arrow ABOVE WhatsApp, both compact;
+   both fade out at the page bottom so footer text stays clear */
+@media (max-width:760px){
+.float-wa{width:52px;height:52px;right:16px}
+.float-wa svg{width:26px;height:26px}
+.back-top{width:44px;height:44px;right:20px;
+bottom:calc(78px + env(safe-area-inset-bottom))}
+.back-top svg{width:20px;height:20px}
+}
+@media (min-width:761px){
+.back-top{width:44px;height:44px;right:20px;bottom:20px}
+.back-top svg{width:20px;height:20px}
+}
+body.at-bottom .float-wa{
+opacity:0;pointer-events:none;transform:translateY(10px)}
+@media (max-width:760px){
+body.at-bottom .back-top{bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+.back-top{transition:opacity .35s ease,transform .35s cubic-bezier(.22,.8,.3,1),background .25s ease,bottom .35s cubic-bezier(.22,.8,.3,1)}
+/* v28 quote form page + embedded form */
+.quote-sec{padding:52px 0 70px}
+.quote-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.quote-side{background:var(--skysoft);border-radius:30px;padding:36px 30px}
+.quote-side h2{font:700 30px/1.15 var(--head);margin:0 0 18px}
+.quote-side p{color:var(--mut);line-height:1.65}
+.quote-intro{color:var(--mut);line-height:1.6;margin:0 0 20px}
+.q-label{display:block;margin-bottom:12px}
+.q-label span{display:block;font-weight:650;font-size:14.5px;margin-bottom:7px;color:var(--ink)}
+.quoteform .q-label input,.quoteform .q-label select,.quoteform .q-label textarea{margin-bottom:0;min-height:52px}
+.quoteform [aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+.quote-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.quote-error{background:#fdecea;color:#8f2418;font-weight:650;line-height:1.5;
+padding:13px 18px;border-radius:16px;margin:0 0 14px}
+.quote-success{background:#fff;border-radius:var(--r-panel);box-shadow:var(--sh-card);
+padding:38px 30px;text-align:center;animation:newsPop .45s cubic-bezier(.22,.8,.3,1)}
+.quote-success-icon{display:inline-flex;align-items:center;justify-content:center;
+width:64px;height:64px;border-radius:50%;background:#e7f6ee;color:#0d6e3f;margin:0 0 16px}
+.quote-success h3{font:700 28px/1.15 var(--head);margin:0 0 12px}
+.quote-success p{color:var(--mut);line-height:1.65;max-width:46ch;margin:0 auto 20px}
+.quote-again{background:none;border:0;cursor:pointer;font:inherit;min-height:44px}
+.contact-form-sec{margin-top:44px}
+.contact-form-intro{color:var(--mut);line-height:1.65;margin:0 0 24px}
+.product-form-link{margin-top:14px}
+@media (max-width:900px){.quote-grid{grid-template-columns:1fr;gap:26px}.quote-main{order:-1}}
+@media (max-width:640px){
+.quote-sec{padding:38px 0 56px}
+.quote-side{padding:28px 22px;border-radius:24px}
+.quoteform{padding:24px 18px}
+}
+

@@ -1443,6 +1443,12 @@ RENDERERS.quotes = function () {
         '<span class="pill off">' + esc(q.status || "read") + "</span>") + "</div>" +
       '<div class="row-meta">' + esc([q.sport, q.email, q.phone, fmtDate(q.createdAt)]
         .filter(Boolean).join(" - ")) + "</div>" +
+      ((q.garment || q.quantity || q.sizes || q.colours)
+        ? '<div class="row-meta">' + esc([
+            q.garment, q.quantity ? "Qty " + q.quantity : "",
+            q.sizes ? "Sizes " + q.sizes : "",
+            q.colours ? "Colours " + q.colours : ""]
+            .filter(Boolean).join(" - ")) + "</div>" : "") +
       (q.notes ? '<div class="row-meta">' + esc(q.notes) + "</div>" : "") +
       '</div><div class="row-actions">' +
       '<select data-quote-status="' + esc(q.id) + '" aria-label="Quote status" style="width:auto;margin-top:0">' +

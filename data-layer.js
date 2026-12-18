@@ -366,6 +366,35 @@
         }
       }
     }
+    /* No number inside any WhatsApp button (v28, Snow phone check).
+       Button text is "Chat on WhatsApp" / "Talk to us on WhatsApp"
+       only; the number stays in plain contact text outside buttons.
+       Enforced here as well as in the static markup so saved
+       announcement / CTA label text from the database can never put
+       a number back inside a button. Links still follow Settings. */
+    $$('a[href*="wa.me"]').forEach(function (a) {
+      if (a.classList.contains("textlink")) return;
+      var label = a.getAttribute("aria-label");
+      if (label) {
+        a.setAttribute("aria-label", label
+          .split(display).join("").split(DEFAULT_PHONE).join("")
+          .replace(/\s+/g, " ").trim() || "Chat on WhatsApp");
+      }
+      var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.indexOf(display) !== -1 ||
+            node.nodeValue.indexOf(DEFAULT_PHONE) !== -1) {
+          node.nodeValue = node.nodeValue
+            .split(display).join("").split(DEFAULT_PHONE).join("")
+            .replace(/\s+/g, " ");
+        }
+      }
+      var text = (a.textContent || "").replace(/\s+/g, " ").trim();
+      if (text === "" || text === "WhatsApp") {
+        a.appendChild(document.createTextNode("Chat on WhatsApp"));
+      }
+    });
     /* Media alt text from the library applies to matching pictures. */
     var altByPath = {};
     (DOC.media || []).forEach(function (m) {
@@ -1123,10 +1152,19 @@
           var el = form.elements[name];
           return el ? el.value.trim() : "";
         };
+        /* Same validation as the form UI: an invalid submit is
+           never saved to the Quote Inbox. */
+        if (!get("name") || !get("sport")) return;
+        if (!get("phone") && !get("email")) return;
+        if (get("email") &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) return;
+        if (get("qty") && !/^\d+$/.test(get("qty"))) return;
         recordSubmission("quote", {
           id: uid("quote"),
           name: get("name"), email: get("email"), phone: get("phone"),
-          sport: get("sport"), quantity: get("qty"),
+          sport: get("sport"), garment: get("garment"),
+          quantity: get("qty"), sizes: get("sizes"),
+          colours: get("colours"),
           notes: get("notes"), status: "new",
           createdAt: new Date().toISOString()
         });
@@ -1204,5 +1242,5 @@
     }
     resolveIdbImages();
   }
-  window.SU360_DATA_LAYER = { override: !!DOC, version: 24 };
+  window.SU360_DATA_LAYER = { override: !!DOC, version: 28 };
 })();

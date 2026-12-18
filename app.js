@@ -14,19 +14,67 @@ document.querySelectorAll('.drawer a').forEach(function(a){
     document.querySelectorAll('[data-menu-btn]').forEach(function(b){b.setAttribute('aria-expanded','false')});
   });
 });
-document.querySelectorAll('[data-quote-form]').forEach(function(f){
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var parts=['Hello Sport Uniforms 360, I would like a quote.'];
-    f.querySelectorAll('[data-msg]').forEach(function(el){
-      if(el.value){parts.push(el.getAttribute('data-msg')+': '+el.value);}
+/* v28 quote form (Snow order): validate clearly, the data layer
+   saves the request to the Quote Inbox, then a success panel offers
+   the prefilled WhatsApp send. No dead click, no auto-open. */
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var product=params.get('product');
+  document.querySelectorAll('[data-quote-form]').forEach(function(f){
+    var wrap=f.closest('.quote-wrap');
+    var success=wrap?wrap.querySelector('[data-quote-success]'):null;
+    var err=f.querySelector('[data-quote-error]');
+    if(product&&f.elements.garment&&!f.elements.garment.value){
+      f.elements.garment.value=product;
+    }
+    function val(n){var el=f.elements[n];return el?el.value.trim():'';}
+    function fail(msg,el){
+      if(err){err.textContent=msg;err.hidden=false;}
+      f.querySelectorAll('[aria-invalid]').forEach(function(x){
+        x.removeAttribute('aria-invalid');});
+      if(el){el.setAttribute('aria-invalid','true');el.focus();}
+    }
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!val('name'))return fail('Please add your name.',f.elements.name);
+      if(!val('sport'))return fail('Please select your sport.',f.elements.sport);
+      if(!val('phone')&&!val('email')){
+        return fail('Please add a WhatsApp number or an email address so we can reply.',
+          f.elements.phone);
+      }
+      if(val('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){
+        return fail('That email address looks incomplete. Please check it.',
+          f.elements.email);
+      }
+      if(val('qty')&&!/^\d+$/.test(val('qty'))){
+        return fail('Quantity should be a number, for example 20.',f.elements.qty);
+      }
+      if(err)err.hidden=true;
+      var parts=['Hello Sport Uniforms 360, I would like a quote.'];
+      f.querySelectorAll('[data-msg]').forEach(function(el){
+        if(el.value.trim()){
+          parts.push(el.getAttribute('data-msg')+': '+el.value.trim());
+        }
+      });
+      var wa=success?success.querySelector('[data-quote-wa]'):null;
+      if(wa){
+        wa.href=(window.SU360_WA_LINK||'https://wa.me/14067438678')
+          +'?text='+encodeURIComponent(parts.join(' '));
+      }
+      f.hidden=true;
+      if(success){
+        success.hidden=false;
+        success.scrollIntoView({behavior:'smooth',block:'center'});
+      }
     });
-    f.querySelectorAll('input[type="file"][data-msg-file]').forEach(function(el){
-      if(el.files && el.files.length){parts.push(el.getAttribute('data-msg-file')+': '+el.files[0].name);}
+    var again=success?success.querySelector('[data-quote-again]'):null;
+    if(again)again.addEventListener('click',function(){
+      f.reset();f.hidden=false;success.hidden=true;
+      if(product&&f.elements.garment)f.elements.garment.value=product;
+      f.elements.name.focus();
     });
-    window.open((window.SU360_WA_LINK||'https://wa.me/14067438678')+'?text='+encodeURIComponent(parts.join(' ')),'_blank');
   });
-});
+})();
 /* Upload box (D5 quote form): show the chosen file name; drag and drop works.
    The file itself is never uploaded anywhere - only its name joins the
    WhatsApp message when the form is submitted. */
@@ -261,6 +309,9 @@ if('IntersectionObserver' in window){
   function upd(){
     header.classList.toggle('compact',window.scrollY>140);
     document.body.classList.toggle('scrolled-deep',window.scrollY>900);
+    var docH=document.documentElement.scrollHeight;
+    document.body.classList.toggle('at-bottom',
+      window.scrollY>900&&window.scrollY+window.innerHeight>=docH-10);
     if(bar){
       var max=document.documentElement.scrollHeight-window.innerHeight;
       var f=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
@@ -428,6 +479,42 @@ document.querySelectorAll('[data-expand-btn]').forEach(function(btn){
   });
 });
 
+
+/* v28 reviews slider (Snow phone check 2026-12-18, explicit order
+   overriding the earlier hero-only note for reviews): ONE single row
+   sliding continuously with edge fade, unlimited loop. JS clones the
+   card set once for a seamless -50% loop and sets the duration from
+   the measured width for a readable pace; hover/focus/touch hold
+   pauses it. No JS: the row is a normal horizontal scroll row with
+   every card reachable. Never reduced-motion gated. */
+(function(){
+  var grid=document.querySelector('[data-reviews-slider]');
+  if(!grid||grid.children.length<2)return;
+  var cards=[].slice.call(grid.children);
+  cards.forEach(function(c){
+    var clone=c.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    clone.classList.add('review-clone');
+    grid.appendChild(clone);
+  });
+  function pace(){
+    var half=grid.scrollWidth/2;
+    if(half>0)grid.style.animationDuration=Math.max(18,half/42)+'s';
+  }
+  grid.classList.add('reviews-sliding');
+  pace();
+  window.addEventListener('resize',pace);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pace);
+  function hold(on){grid.classList.toggle('reviews-held',on);}
+  grid.addEventListener('mouseenter',function(){hold(true);});
+  grid.addEventListener('mouseleave',function(){hold(false);});
+  grid.addEventListener('focusin',function(){hold(true);});
+  grid.addEventListener('focusout',function(){hold(false);});
+  grid.addEventListener('touchstart',function(){hold(true);},{passive:true});
+  grid.addEventListener('touchend',function(){hold(false);},{passive:true});
+  grid.addEventListener('touchcancel',function(){hold(false);},{passive:true});
+})();
+
 /* v14 entrance motion (Snow: add more animations). Progressive
    enhancement only: markup ships fully visible, JS adds a gentle
    rise as sections and cards enter view. Transform only (visible
@@ -443,7 +530,7 @@ document.querySelectorAll('[data-expand-btn]').forEach(function(btn){
     +'.pagehead,.store-toolbar,.product-layout,.product-tabs,.related,'
     +'.why,.featured,.custom,.process,.guides,.rows,.catgrid-sec,'
     +'.sportfeat,.sizesec,.ordering,.about,.faqsec,.contact,.footer';
-  var CARD='.home-grid .ref-card,.store-grid .ref-card,.review-card,'
+  var CARD='.home-grid .ref-card,.store-grid .ref-card,.review-grid .review-card,'
     +'.blog-card,.why-checks li,.trust-in p,.stepcard,.guide,.catcard,'
     +'.recent-row,.desc-gallery img,.ref-feat-thumbs img,.thumb,'
     +'.sport-tile,.about-panel,.contact-card,.side-block,.step';
