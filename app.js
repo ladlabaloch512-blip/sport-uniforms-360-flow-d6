@@ -185,6 +185,26 @@ if('IntersectionObserver' in window){
   });
 }
 
+/* v31: trust strip removed from the DOM on mobile widths (Snow
+   phone 2026-12-18: four empty dot pills below the hero). The data
+   layer rewrites trust items with only the desktop label, which
+   mobile CSS hides, leaving empty pills. DOM removal + inline
+   critical CSS make it cache-proof; desktop keeps the strip with
+   its text. Resize-safe: reinserted above 760px. */
+(function(){
+  var trustEl=document.querySelector('.trust-strip');
+  if(!trustEl)return;
+  var trustHome=trustEl.parentNode, trustNext=trustEl.nextSibling;
+  function syncTrust(){
+    if(window.innerWidth<=760){
+      if(trustEl.parentNode)trustEl.parentNode.removeChild(trustEl);
+    }else if(!trustEl.parentNode&&trustHome){
+      trustHome.insertBefore(trustEl,trustNext);
+    }
+  }
+  syncTrust();
+  window.addEventListener('resize',syncTrust);
+})();
 // D6 Home hero slider: arrows, dots, swipe (native scroll) and
 // auto-advance. Snow's phone check (v13): autoplay must run reliably
 // on mobile. The old wiring cleared the interval on mouseenter and

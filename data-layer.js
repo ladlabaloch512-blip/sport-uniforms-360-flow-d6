@@ -557,7 +557,7 @@
       }).filter(Boolean);
       if (trustIn && items.length) {
         trustIn.innerHTML = items.map(function (t) {
-          return '<p><span class="trust-full">' + esc(t) + "</span></p>";
+          return '<p><span class="trust-full">' + esc(t) + '</span><span class="trust-short">' + esc(t) + "</span></p>";
         }).join("");
       }
     }
@@ -623,8 +623,13 @@
         }).slice(0, parseInt(sec.cardsShown, 10) || 6)
           .map(reviewCardHtml).join("");
       }
+      /* v31: explanatory sample text block removed (Snow order);
+         only the small Sample label on each card stays. Remove the
+         element so saved database body text cannot resurrect it. */
       var summary = $(".reviews-summary", el);
-      if (summary && sec.body) summary.textContent = sec.body;
+      if (summary && summary.parentNode) {
+        summary.parentNode.removeChild(summary);
+      }
     }
     if (sec.type === "blog") {
       var bGrid = $("[data-blog-grid]", el);
@@ -693,6 +698,15 @@
       }
     });
     sections.forEach(function (sec) {
+      /* v31: trust strip never renders on mobile widths (empty dot
+         pills, Snow phone 2026-12-18). Skip insertion entirely so
+         the async data refresh cannot resurrect what app.js removed
+         from the DOM. Desktop keeps the strip with its text. */
+      if (sec.type === "trust" && window.innerWidth <= 760) {
+        var dead = byId[sec.id];
+        if (dead && dead.parentNode) dead.parentNode.removeChild(dead);
+        return;
+      }
       var el = byId[sec.id];
       if (!el) {
         el = newSectionElement(sec);
