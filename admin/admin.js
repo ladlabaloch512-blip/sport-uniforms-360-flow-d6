@@ -197,6 +197,7 @@ function publicDocument() {
   return d;
 }
 function logActivity(action, detail) {
+  if (!DATA) return; /* forced password change: document not loaded yet */
   DATA.activityLog = DATA.activityLog || [];
   DATA.activityLog.unshift({
     id: uid("log"), at: new Date().toISOString(),
@@ -206,6 +207,7 @@ function logActivity(action, detail) {
   DATA.activityLog = DATA.activityLog.slice(0, 500);
 }
 function persist(action, detail) {
+  if (!DATA) return Promise.resolve();
   if (action) logActivity(action, detail);
   if (CFG.mode === "api") {
     clearTimeout(saveTimer);
@@ -364,20 +366,26 @@ function showApp() {
   badge.textContent = isApi ? "Live backend" : "Preview mode";
   badge.classList.toggle("live", isApi);
   $("#topUser").textContent = SESSION.username;
-  buildNav();
   var user = currentUser();
-  if (isApi && user && user.mustChangePassword) {
+  if (isApi && (SESSION.mustChangePassword ||
+      (user && user.mustChangePassword))) {
+    /* The backend blocks admin-store (403) until the temporary
+       password changes, so DATA is not loaded yet at this point.
+       Land on the forced-change form first; it loads DATA after. */
     renderForcePasswordChange();
     return;
   }
+  buildNav();
   render(CURRENT);
 }
 function doLogin(username, password) {
   if (CFG.mode === "api") {
     return apiFetch("login", { method: "POST", body: { username: username, password: password } })
       .then(function (res) {
-        SESSION = { username: res.user.username, role: res.user.role, csrf: res.csrf };
+        SESSION = { username: res.user.username, role: res.user.role,
+          csrf: res.csrf, mustChangePassword: !!res.user.mustChangePassword };
         try { localStorage.setItem("su360.api.session", "1"); } catch (e) {}
+        if (SESSION.mustChangePassword) { DATA = null; return null; }
         return apiFetch("admin-store").then(function (r) { DATA = r.document; });
       });
   }
@@ -433,14 +441,17 @@ var NAV = [
 function buildNav() {
   $("#sidebar").innerHTML = NAV.map(function (n) {
     if (n.group) return '<p class="side-group">' + esc(n.group) + "</p>";
-    var c = n.count ? n.count() : "";
+    var c = (n.count && DATA) ? n.count() : "";
     return '<button type="button" class="side-link' + (CURRENT === n.id ? " act" : "") +
       '" data-nav="' + n.id + '">' + esc(n.label) +
       (c !== "" && c !== undefined ? '<span class="count">' + esc(c) + "</span>" : "") +
       "</button>";
   }).join("");
   $$("[data-nav]").forEach(function (b) {
-    b.onclick = function () { render(b.getAttribute("data-nav")); closeSidebar(); };
+    b.onclick = function () {
+      if (!DATA) { closeSidebar(); return; }
+      render(b.getAttribute("data-nav")); closeSidebar();
+    };
   });
 }
 function closeSidebar() {
@@ -1982,11 +1993,25 @@ function renderForcePasswordChange() {
       method: "POST",
       body: { currentPassword: f.current.value, newPassword: f.next.value }
     }).then(function () {
+      SESSION.mustChangePassword = false;
       var me = currentUser();
       if (me) me.mustChangePassword = false;
-      persist("Changed temporary password", SESSION.username);
       toast("Password changed. Welcome in.");
-      render("dashboard");
+      if (DATA) {
+        persist("Changed temporary password", SESSION.username);
+        render("dashboard");
+        return null;
+      }
+      /* First login: the document was blocked until now. Load it,
+         then show the dashboard. */
+      return apiFetch("admin-store").then(function (r) {
+        DATA = r.document;
+        var me2 = currentUser();
+        if (me2) me2.mustChangePassword = false;
+        persist("Changed temporary password", SESSION.username);
+        buildNav();
+        render("dashboard");
+      });
     }).catch(function (err) { toast(err.message, true); });
   };
 }
@@ -2111,7 +2136,9 @@ function init() {
       if (!hint) { showLogin(); return; }
       /* Try to restore an existing server session. */
       apiFetch("me").then(function (res) {
-        SESSION = { username: res.user.username, role: res.user.role, csrf: res.csrf };
+        SESSION = { username: res.user.username, role: res.user.role,
+          csrf: res.csrf, mustChangePassword: !!res.user.mustChangePassword };
+        if (SESSION.mustChangePassword) { DATA = null; showApp(); return null; }
         return apiFetch("admin-store").then(function (r) {
           DATA = r.document;
           showApp();
