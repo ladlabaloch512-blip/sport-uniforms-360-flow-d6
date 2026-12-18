@@ -981,7 +981,10 @@
       setImg($("[data-about-image]"), a.image);
       var cta = $("[data-about-cta]");
       if (cta && a.ctaLabel) cta.textContent = a.ctaLabel;
-      if (cta && a.ctaHref) cta.setAttribute("href", a.ctaHref);
+      /* v29 (Snow order): About Get a Quote always opens the quote
+         form directly; saved page content must not rewrite it back
+         to ordering.html (same enforcement as WhatsApp buttons). */
+      if (cta) cta.setAttribute("href", "quote.html");
       var chips = $("[data-sport-chips]");
       if (chips) {
         chips.innerHTML = tiles.map(function (t) {
