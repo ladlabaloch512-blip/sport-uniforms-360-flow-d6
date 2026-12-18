@@ -48,6 +48,48 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  /* No em dash anywhere in visible text (v32, Snow standing rule).
+     Review name lines read "Coach Bilal Hussain, Youth Football".
+     Applied to rendered review cards and swept over the whole page
+     at the end, so saved database content can never bring an em
+     dash back. The character is written as an escape so this file
+     itself carries none. */
+  var EM_DASH = /\s*\u2014\s*/g;
+  function noEmDash(s) {
+    return String(s == null ? "" : s)
+      .replace(EM_DASH, ", ").replace(/,\s*,/g, ",")
+      .replace(/^\s*,\s*/, "");
+  }
+  function stripEmDashes() {
+    if (document.title && document.title.indexOf("\u2014") !== -1) {
+      document.title = noEmDash(document.title);
+    }
+    if (!document.body) return;
+    var walker = document.createTreeWalker(
+      document.body, NodeFilter.SHOW_TEXT, null);
+    var node, dead = [];
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.indexOf("\u2014") !== -1) dead.push(node);
+    }
+    dead.forEach(function (t) { t.nodeValue = noEmDash(t.nodeValue); });
+    $$("[aria-label], [title], [alt], [placeholder]").forEach(
+      function (el) {
+        ["aria-label", "title", "alt", "placeholder"].forEach(
+          function (attr) {
+            var v = el.getAttribute(attr);
+            if (v && v.indexOf("\u2014") !== -1) {
+              el.setAttribute(attr, noEmDash(v));
+            }
+          });
+      });
+    var metaDesc = $('meta[name="description"]');
+    if (metaDesc) {
+      var mc = metaDesc.getAttribute("content") || "";
+      if (mc.indexOf("\u2014") !== -1) {
+        metaDesc.setAttribute("content", noEmDash(mc));
+      }
+    }
+  }
   function sorted(list) {
     return (list || []).slice().sort(function (a, b) {
       return (a.sort || 0) - (b.sort || 0);
@@ -466,8 +508,10 @@
     return '<article class="review-card"><p class="review-stars" ' +
       'aria-label="' + n + ' out of 5 stars">' + stars + "</p>" +
       (r.sample ? '<p class="review-sample">Sample</p>' : "") +
-      "<h3>" + esc(r.title) + "</h3><p>" + esc(r.text) + "</p>" +
-      '<p class="review-name">' + esc(r.name) + "</p></article>";
+      "<h3>" + esc(noEmDash(r.title)) + "</h3><p>" +
+      esc(noEmDash(r.text)) + "</p>" +
+      '<p class="review-name">' + esc(noEmDash(r.name)) +
+      "</p></article>";
   }
   function blogCardHtml(b) {
     var dateParts = String(b.dateLabel || "").split(/\s+/);
@@ -1274,5 +1318,8 @@
     }
     resolveIdbImages();
   }
-  window.SU360_DATA_LAYER = { override: !!DOC, version: 28 };
+  /* Final sweep, with or without saved content: static fallback
+     markup (for example product page review cards) is cleaned too. */
+  try { stripEmDashes(); } catch (e) {}
+  window.SU360_DATA_LAYER = { override: !!DOC, version: 32 };
 })();
