@@ -374,6 +374,21 @@
        a number back inside a button. Links still follow Settings. */
     $$('a[href*="wa.me"]').forEach(function (a) {
       if (a.classList.contains("textlink")) return;
+      /* v30: the floating WhatsApp button is ICON ONLY. The v28
+         empty-text rule below appended "Chat on WhatsApp" into it,
+         spilling white text over the green circle (Snow phone
+         screenshot 2026-12-18). Strip any text nodes, keep the
+         glyph and the aria-label, never add text. */
+      if (a.classList.contains("float-wa")) {
+        var fw = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+        var fn, fdead = [];
+        while ((fn = fw.nextNode())) fdead.push(fn);
+        fdead.forEach(function (t) { t.parentNode.removeChild(t); });
+        if (!a.getAttribute("aria-label")) {
+          a.setAttribute("aria-label", "Chat on WhatsApp");
+        }
+        return;
+      }
       var label = a.getAttribute("aria-label");
       if (label) {
         a.setAttribute("aria-label", label
@@ -449,8 +464,8 @@
     var n = Math.max(0, Math.min(5, parseInt(r.rating, 10) || 5));
     for (var i = 0; i < n; i++) stars += "★";
     return '<article class="review-card"><p class="review-stars" ' +
-      'aria-label="Sample five star layout">' + stars + "</p>" +
-      (r.sample ? '<p class="review-sample">Sample review</p>' : "") +
+      'aria-label="' + n + ' out of 5 stars">' + stars + "</p>" +
+      (r.sample ? '<p class="review-sample">Sample</p>' : "") +
       "<h3>" + esc(r.title) + "</h3><p>" + esc(r.text) + "</p>" +
       '<p class="review-name">' + esc(r.name) + "</p></article>";
   }

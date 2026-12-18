@@ -199,6 +199,23 @@ if('IntersectionObserver' in window){
 (function(){
   var track=document.querySelector('[data-hero-track]');
   if(!track)return;
+  /* v30: phone hero has NO dots/dashes/counter/progress, removed
+     from the DOM (not just CSS-hidden) so a stale cached style.css
+     can never resurrect them (Snow phone 2026-12-18). Autoplay and
+     swipe carry the slider; desktop keeps its controls. */
+  var controlsEl=document.querySelector('.hero-controls');
+  var controlsHome=controlsEl?controlsEl.parentNode:null;
+  var controlsNext=controlsEl?controlsEl.nextSibling:null;
+  function syncControls(){
+    if(!controlsEl)return;
+    if(window.innerWidth<=760){
+      if(controlsEl.parentNode)controlsEl.parentNode.removeChild(controlsEl);
+    }else if(!controlsEl.parentNode&&controlsHome){
+      controlsHome.insertBefore(controlsEl,controlsNext);
+    }
+  }
+  syncControls();
+  window.addEventListener('resize',syncControls);
   var slideEls=[].slice.call(track.children);
   var slides=slideEls.length;
   var dots=[].slice.call(document.querySelectorAll('[data-hero-dot]'));

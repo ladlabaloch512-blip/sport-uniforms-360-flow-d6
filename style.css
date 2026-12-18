@@ -305,7 +305,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45
 .ref-reviews-head .review-stars{margin-bottom:10px}
 .review-card{background:var(--soft);padding:26px;min-height:0}
 .review-card .review-stars{margin:0 0 14px}
-.review-sample{display:inline-block;background:var(--ink);color:#fff;font:700 12px var(--head);letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;margin:0 0 14px}
+.review-sample{display:block;color:var(--mut);font:650 11px var(--head);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
 .review-card h3{font:700 24px/1.2 var(--head);margin:0 0 12px}
 .review-card p{line-height:1.65}
 .review-name{font-weight:700;margin-top:20px}
@@ -1448,5 +1448,16 @@ width:64px;height:64px;border-radius:50%;background:#e7f6ee;color:#0d6e3f;margin
 .quote-sec{padding:38px 0 56px}
 .quote-side{padding:28px 22px;border-radius:24px}
 .quoteform{padding:24px 18px}
+}
+/* ---- v30 Snow phone screenshot fixes (2026-12-18) ----
+   Floating WhatsApp is ICON ONLY at every width: green circle,
+   white glyph centred, no text inside or over it. The v28 data
+   layer appended "Chat on WhatsApp" into the empty icon button;
+   that is fixed in the data layer, and font-size:0 here plus the
+   inline critical style in <head> make it cache-proof. */
+.float-wa{font-size:0;line-height:0;overflow:hidden}
+.float-wa svg{flex:0 0 auto;display:block}
+@media (max-width:760px){
+.hero-controls,.hero-dots,.hero-counter,.hero-progress{display:none!important}
 }
 
