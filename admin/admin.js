@@ -313,9 +313,17 @@ function apiDeleteItem(collection, id) {
      the debounced whole-document save, so a reload cannot resurrect
      the item and a stale save cannot re-add it. */
   if (CFG.mode !== "api" || !id) return;
-  apiFetch("collection&name=" + encodeURIComponent(collection) +
-    "&id=" + encodeURIComponent(id), { method: "DELETE" })
-    .catch(function () { /* whole-document save still carries it */ });
+  /* name/id go in opts.query, NOT inside the action string: apiFetch
+     encodeURIComponent()s the action, so "collection&name=..." became
+     one unknown action server-side and every production delete 404'd
+     silently, resurrecting quotes/subscribers on reload (v27 fix). */
+  apiFetch("collection", { method: "DELETE",
+    query: "&name=" + encodeURIComponent(collection) +
+      "&id=" + encodeURIComponent(id) })
+    .catch(function (e) {
+      toast("Server delete failed: " + e.message +
+        " Reload the admin and try again.", true);
+    });
 }
 function loadPreviewData() {
   var raw = null;
@@ -386,7 +394,19 @@ function doLogin(username, password) {
           csrf: res.csrf, mustChangePassword: !!res.user.mustChangePassword };
         try { localStorage.setItem("su360.api.session", "1"); } catch (e) {}
         if (SESSION.mustChangePassword) { DATA = null; return null; }
-        return apiFetch("admin-store").then(function (r) { DATA = r.document; });
+        return apiFetch("admin-store").then(function (r) { DATA = r.document; })
+          .catch(function (e) {
+            /* Defensive: if the login response ever omits the flag,
+               admin-store's 403 is the signal. Land on the forced
+               form immediately instead of showing the 403 text as a
+               login error and needing a reload (v27 fix). */
+            if (/password change required/i.test(e.message)) {
+              SESSION.mustChangePassword = true;
+              DATA = null;
+              return null;
+            }
+            throw e;
+          });
       });
   }
   return loadPreviewData().then(function () {
@@ -2122,7 +2142,9 @@ function init() {
       logActivity("Logged in", CFG.mode + " mode");
       persist();
       showApp();
-      toast("Welcome, " + SESSION.username + ".");
+      if (!SESSION.mustChangePassword) {
+        toast("Welcome, " + SESSION.username + ".");
+      }
     }).catch(function (ex) {
       $("#loginBtn").disabled = false;
       err.textContent = ex.message;
